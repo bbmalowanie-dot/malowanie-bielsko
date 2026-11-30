@@ -135,3 +135,14 @@
 @media (max-width: 760px) { .site-footer .footer-tagline { max-width: none; } }
 
 .estimate-calc-link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--teal); }
+
+/* Kontakt: karty obok siebie dzielą wiersze (subgrid) — nagłówki, opisy, dane i przyciski na tej samej wysokości */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    .contact-options > .contact-option:not(.callback-card) { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; }
+    .contact-options > .contact-option:not(.callback-card) > .contact-number,
+    .contact-options > .contact-option:not(.callback-card) > .contact-email { align-self: end; margin-top: 0; line-height: 1.15; }
+    .contact-options > .contact-option:not(.callback-card) > .contact-action { align-self: start; }
+  }
+}
+@media (max-width: 760px) { .service-tile { min-height: 116px; align-content: center; } }
