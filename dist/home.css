@@ -157,3 +157,44 @@
 @media (max-width: 760px) { .service-tile { min-height: 116px; align-content: center; } }
 
 @media (max-width: 760px) { .contact-big-text strong { white-space: normal; overflow: visible; line-height: 1.25; } .contact-big { padding: 14px 16px; } }
+
+/* ---------- Telefon: lżejsza strona — te same treści, mniej przewijania ---------- */
+.swipe-dots { display: none; }
+@media (max-width: 760px) {
+  /* Długie listy kart → poziome paski do przesuwania palcem, jedna karta na ekran */
+  [data-swipe] { display: grid !important; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none !important; gap: 12px !important;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-left: calc(-1 * var(--gutter, 20px)); margin-right: calc(-1 * var(--gutter, 20px)); padding: 0 var(--gutter, 20px) 4px; scroll-padding: 0 var(--gutter, 20px); list-style: none; }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe] > * { scroll-snap-align: start; min-width: 0; }
+  .swipe-dots { display: flex; justify-content: center; gap: 4px; margin: 14px 0 0; }
+  .swipe-dots button { width: 26px; height: 26px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+  .swipe-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 99px; transform: translate(-50%, -50%); background: currentColor; opacity: .3; transition: width .2s, opacity .2s; }
+  .swipe-dots button.is-active::after { width: 20px; opacity: .85; }
+
+  /* Kroki procesu wyceny jako karty */
+  .estimate-steps[data-swipe] > li { border: 1px solid var(--appearance-border) !important; border-radius: 14px; background: var(--appearance-surface); padding: 22px 20px 22px 58px !important; }
+  .estimate-steps[data-swipe] > li::before { left: 20px !important; top: 22px !important; }
+  .estimate-steps[data-swipe] > li:last-child { border-bottom: 1px solid var(--appearance-border) !important; }
+
+  /* Kafelki usług: dwie kolumny, sama ikona i nazwa */
+  .service-tiles { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .service-tile { min-height: 0 !important; grid-template-columns: 1fr !important; grid-template-rows: auto auto; align-content: start !important; gap: 10px !important; padding: 16px 14px !important; }
+  .service-tile p, .service-tile .tile-more { display: none !important; }
+  .service-tile h2 { font-size: 16px !important; line-height: 1.3; }
+
+  /* Bez powtórzeń: druga lista usług i duże zdjęcie w „Poznaj nas” tylko na komputerze */
+  #uslugi { display: none; }
+  #o-nas .video-showcase { display: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .swipe-dots button::after { transition: none; } }@media (max-width: 760px) {
+  .service-tile { display: flex !important; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; }
+  .service-tile > * { margin: 0 !important; position: static !important; }
+  .service-tile h2 { text-align: left; hyphens: auto; overflow-wrap: anywhere; }
+}@media (max-width: 760px) {
+  .service-tiles { grid-auto-rows: 1fr; }
+  .service-tile h2 { align-self: stretch; width: 100%; text-align: left !important; justify-self: start; }
+}
+@media (max-width: 760px) { [data-swipe] { align-items: stretch; } [data-swipe] > * { height: auto !important; margin: 0 !important; } }
+
+@media (max-width: 760px) { .estimate-process-layout > .swipe-dots { margin-top: calc(14px - 35px); } }

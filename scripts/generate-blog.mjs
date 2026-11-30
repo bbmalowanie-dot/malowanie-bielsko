@@ -40,7 +40,7 @@ for(const post of posts) {
 function wordCount(post) { return [post.lead,...post.sections.flatMap(s=>[s.heading,...(s.paragraphs??[]),...(s.items??[])]),...(post.faq??[]).flatMap(q=>[q.question,q.answer])].join(' ').trim().split(/\s+/).length; }
 function minutes(post) { return Math.max(1,Math.ceil(wordCount(post)/180)); }
 function cards(prefix, selection=posts) {
-  return `<div class="blog-cards">${selection.map(post=>`<a class="blog-card" href="${prefix}${post.slug}/"><span class="blog-card-category">${esc(post.category)}</span><h3>${esc(post.title)}</h3><p>${esc(post.description)}</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>${minutes(post)} min czytania</span></span></a>`).join('\n')}</div>`;
+  return `<div class="blog-cards" data-swipe>${selection.map(post=>`<a class="blog-card" href="${prefix}${post.slug}/"><span class="blog-card-category">${esc(post.category)}</span><h3>${esc(post.title)}</h3><p>${esc(post.description)}</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>${minutes(post)} min czytania</span></span></a>`).join('\n')}</div>`;
 }
 function relatedPosts(post) {
   const candidates=[...(post.related??[]).map(slug=>postBySlug.get(slug)),...posts.filter(p=>topicOf(p)===topicOf(post)),...posts];
@@ -71,7 +71,7 @@ function shell({title,description,path,prefix,body,schema}) {
 <title>${esc(title)} — Malowanie Bielsko</title>
 <meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${origin}${path}">
 <meta property="og:title" content="${esc(title)} — Malowanie Bielsko"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${path==='/blog/'?'website':'article'}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/logo-transparent.png">
-<link rel="icon" type="image/png" href="${prefix}assets/logo-192.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css"><link rel="stylesheet" href="${prefix}appearance.css?v=9"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=23"><link rel="stylesheet" href="${prefix}typography.css?v=4"><script src="${prefix}app.js?v=9" defer></script>
+<link rel="icon" type="image/png" href="${prefix}assets/logo-192.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css"><link rel="stylesheet" href="${prefix}appearance.css?v=9"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=24"><link rel="stylesheet" href="${prefix}typography.css?v=4"><script src="${prefix}app.js?v=9" defer></script>
 ${jsonLd(schema)}
 </head><body class="blog-page"><a href="#main" class="skip-link">Przejdź do treści</a>
 ${header}

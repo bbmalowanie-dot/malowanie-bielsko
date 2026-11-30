@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="layout-refinements.css?v=24">
   <script src="app.js?v=9" defer></script>
   <link rel="stylesheet" href="wycena.css?v=14">
-  <link rel="stylesheet" href="home.css?v=28">
+  <link rel="stylesheet" href="home.css?v=33">
   <link rel="stylesheet" href="typography.css?v=4">
   <script src="oddzwon.js?v=12" defer></script>
   
@@ -169,7 +169,7 @@
         <h2 id="worksTitle">Zobacz, jak pracujemy — przed i&nbsp;po.</h2>
         <p>Prawdziwe zdjęcia z naszych remontów, bez wizualizacji i zdjęć z katalogu.</p>
       </div>
-      <div class="ba-list">
+      <div class="ba-list" data-swipe>
         <article class="ba-card">
           <div class="ba-pair">
             <figure><img src="assets/realizacje/mieszkanie-pekniety-sufit-przed-m.jpg" width="540" height="720" loading="lazy" alt="Mieszkanie w bloku przed remontem — popękany, odpadający sufit"><figcaption class="ba-tag">Przed</figcaption></figure>
@@ -239,7 +239,7 @@
         <h2 id="reviewsTitle"><span class="lp-hero-stars" aria-hidden="true">★★★★★</span> 5,0 w&nbsp;Google</h2>
         <p>Co mówią o nas klienci, którzy nas wpuścili do swoich domów.</p>
       </div>
-      <div class="review-cards">
+      <div class="review-cards" data-swipe>
         <blockquote class="review-card">
           <span class="lp-hero-stars" aria-label="Ocena 5 na 5">★★★★★</span>
           <p>„Bardzo polecam! Płyty, gładzie i malowanie wykonane bardzo starannie i dokładnie.”</p>
@@ -312,7 +312,7 @@
           <p>Od pierwszej rozmowy do ustalenia harmonogramu — poznaj kolejne etapy.</p>
           <a class="lp-hero-cta lp-hero-cta-primary estimate-cta" href="#kontakt">Poproś o bezpłatną wycenę</a>
         </div>
-        <ol class="estimate-steps">
+        <ol class="estimate-steps" data-swipe>
           <li><h3>Wstępna wycena i rozmowa</h3><p>Możesz zacząć od <a class="estimate-calc-link" href="cennik/#kalkulator">kalkulatora online</a> — w minutę zobaczysz orientacyjną cenę i od razu wyślesz nam zdjęcia. Albo po prostu zadzwoń: omówimy zakres prac, Twoje wizje i wstępne założenia wykończenia.</p></li>
           <li><h3>Oględziny i dokładne pomiary</h3><p>Spotykamy się na inwestycji, by ocenić stan podłoża, sprawdzić trudne detale i wykonać precyzyjne pomiary.</p></li>
           <li><h3>Dobór odpowiednich technologii</h3><p>Na podstawie oględzin precyzyjnie dobieramy chemię i sprawdzony system pracy dopasowany do Twoich wnętrz. Dzięki temu wiemy, co wycenić, aby zagwarantować najwyższy standard.</p></li>
@@ -326,7 +326,7 @@
       <div class="blog-section-heading"><div><p class="eyebrow">Blog · Porady przed remontem</p><h2 id="blogTitle">Zanim zmienisz wnętrze.</h2></div><a class="blog-all" href="blog/">Zobacz wszystkie poradniki (11)</a></div>
       <p class="blog-intro">Gładzie, malowanie, zabudowy G-K i sufity podwieszane. Praktyczne odpowiedzi, które pomogą Ci zaplanować wykończenie wnętrza.</p>
       <!-- BLOG_CARDS_START -->
-      <div class="blog-cards"><a class="blog-card" href="blog/szpachlowanie-q1-q2-q3-q4/"><span class="blog-card-category">Gładzie i szpachlowanie</span><h3>Szpachlowanie Q1–Q4 — jaki standard wybrać pod malowanie?</h3><p>Co oznaczają poziomy szpachlowania Q1, Q2, Q3 i Q4? Sprawdź, jak ustalić standard płyt G-K pod malowanie i oświetlenie boczne.</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>3 min czytania</span></span></a>
+      <div class="blog-cards" data-swipe><a class="blog-card" href="blog/szpachlowanie-q1-q2-q3-q4/"><span class="blog-card-category">Gładzie i szpachlowanie</span><h3>Szpachlowanie Q1–Q4 — jaki standard wybrać pod malowanie?</h3><p>Co oznaczają poziomy szpachlowania Q1, Q2, Q3 i Q4? Sprawdź, jak ustalić standard płyt G-K pod malowanie i oświetlenie boczne.</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>3 min czytania</span></span></a>
 <a class="blog-card" href="blog/malowanie-scian-sufitow-cena-wycena/"><span class="blog-card-category">Malowanie wnętrz</span><h3>Malowanie ścian i sufitów — co wpływa na cenę za m²?</h3><p>Od czego zależy cena malowania ścian i sufitów? Sprawdź, jak porównać oferty, policzyć powierzchnię i przygotować dane do bezpłatnej wyceny.</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>3 min czytania</span></span></a>
 <a class="blog-card" href="blog/sufit-podwieszany-gk-planowanie/"><span class="blog-card-category">Sufity podwieszane</span><h3>Sufit podwieszany z płyt G-K — jak zaplanować wykonanie?</h3><p>Planujesz sufit podwieszany z płyt G-K? Sprawdź, co ustalić o wysokości, oświetleniu, instalacjach, obciążeniach i wycenie zabudowy.</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>3 min czytania</span></span></a></div>
       <!-- BLOG_CARDS_END -->
@@ -393,7 +393,7 @@
       <button type="button" class="dialog-close" aria-label="Zamknij menu" autofocus><span class="dialog-close-x" aria-hidden="true"></span></button>
     </div>
     <nav class="menu-nav" aria-label="Menu główne">
-      <a href="#uslugi"><span class="menu-label">Usługi</span></a>
+      <a href="#nasze-uslugi"><span class="menu-label">Usługi</span></a>
       <a href="#realizacje"><span class="menu-label">Realizacje</span></a>
       <a href="cennik/"><span class="menu-label">Cennik i kalkulator</span></a>
       <a href="#opinie"><span class="menu-label">Opinie</span></a>
@@ -423,5 +423,31 @@
     </div>
   </dialog>
 
+<script>
+  (function () {
+    // Telefon: poziome paski kart (data-swipe) dostają kropki pokazujące pozycję; klik w kropkę przewija do karty.
+    var mq = matchMedia('(max-width: 760px)');
+    document.querySelectorAll('[data-swipe]').forEach(function (row) {
+      var items = Array.prototype.slice.call(row.children);
+      if (items.length < 2) return;
+      var dots = document.createElement('div');
+      dots.className = 'swipe-dots'; dots.setAttribute('aria-hidden', 'true');
+      items.forEach(function (item, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1;
+        b.addEventListener('click', function () { row.scrollTo({ left: item.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft), behavior: 'smooth' }); });
+        dots.appendChild(b);
+      });
+      row.insertAdjacentElement('afterend', dots);
+      var update = function () {
+        var center = row.scrollLeft + row.clientWidth / 2, best = 0, dist = Infinity;
+        items.forEach(function (item, i) { var c = item.offsetLeft - row.offsetLeft + item.offsetWidth / 2, d = Math.abs(c - center); if (d < dist) { dist = d; best = i; } });
+        Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('is-active', i === best); });
+      };
+      row.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+      if (mq.addEventListener) mq.addEventListener('change', update);
+      update();
+    });
+  })();
+  </script>
 </body>
 </html>

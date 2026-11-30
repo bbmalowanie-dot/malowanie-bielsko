@@ -40,7 +40,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../brand-theme.css">
   <link rel="stylesheet" href="../blog-contact.css">
   <link rel="stylesheet" href="../appearance.css?v=9">
-  <link rel="stylesheet" href="../layout-refinements.css?v=23">
+  <link rel="stylesheet" href="../layout-refinements.css?v=24">
   <link rel="stylesheet" href="../typography.css?v=4">
   <style>
     .pp { max-width: 820px; padding: 40px 0 70px; }
