@@ -234,8 +234,7 @@
   .footer-legal { margin-top: 0; }
   .about-stats span[style*="0.75rem"] { font-size: 13px !important; }
 }/* Wyjątki: etykiety na ciemnych sekcjach zostają jasne; sekcja kontaktu ma ciemniejsze tło — mocniejszy kolor */
-:root:not([data-theme="dark"]) #blog .eyebrow,
-:root:not([data-theme="dark"]) .contact-option:first-child .contact-option-label { color: #a7dce0; }
+:root:not([data-theme="dark"]) #blog .eyebrow { color: #a7dce0; }
 :root:not([data-theme="dark"]) #kontakt .contact-area { color: #163f47; }@media (max-width: 760px) {
   main .text-link { padding-bottom: 0; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 }/* Hero na telefonie: etykieta leży na filmie — zawsze jasna */

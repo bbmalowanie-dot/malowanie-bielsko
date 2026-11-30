@@ -136,13 +136,24 @@
 
 .estimate-calc-link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--teal); }
 
-/* Kontakt: karty obok siebie dzielą wiersze (subgrid) — nagłówki, opisy, dane i przyciski na tej samej wysokości */
+/* Kontakt: dwie jednakowe karty, wspólne wiersze (subgrid), jeden duży przycisk z numerem / e-mailem */
+.contact-card { display: flex; flex-direction: column; }
+.contact-card > h3 { margin-bottom: 0; }
+.contact-card > p { margin: 12px 0 22px; }
+.contact-big { display: flex; align-items: center; gap: 14px; margin-top: auto; padding: 14px 18px; min-height: 64px; border-radius: 12px; background: var(--appearance-selected); color: var(--appearance-selected-text); text-decoration: none; transition: filter .2s, transform .15s; }
+.contact-big:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.contact-big-icon { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+:root[data-theme="dark"] .contact-big-icon { background: rgba(16, 47, 58, .12); }
+.contact-big-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.contact-big-text { display: grid; gap: 2px; min-width: 0; }
+.contact-big-text small { font-size: var(--fs-small, 14px); opacity: .85; }
+.contact-big-text strong { font-size: var(--fs-lead, 18px); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 761px) {
-    .contact-options > .contact-option:not(.callback-card) { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; }
-    .contact-options > .contact-option:not(.callback-card) > .contact-number,
-    .contact-options > .contact-option:not(.callback-card) > .contact-email { align-self: end; margin-top: 0; line-height: 1.15; }
-    .contact-options > .contact-option:not(.callback-card) > .contact-action { align-self: start; }
+    .contact-options > .contact-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+    .contact-options > .contact-card > .contact-big { align-self: end; }
   }
 }
 @media (max-width: 760px) { .service-tile { min-height: 116px; align-content: center; } }
+
+@media (max-width: 760px) { .contact-big-text strong { white-space: normal; overflow: visible; line-height: 1.25; } .contact-big { padding: 14px 16px; } }
