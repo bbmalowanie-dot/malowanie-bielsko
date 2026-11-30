@@ -238,4 +238,5 @@
 :root:not([data-theme="dark"]) .contact-option:first-child .contact-option-label { color: #a7dce0; }
 :root:not([data-theme="dark"]) #kontakt .contact-area { color: #163f47; }@media (max-width: 760px) {
   main .text-link { padding-bottom: 0; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-}
+}/* Hero na telefonie: etykieta leży na filmie — zawsze jasna */
+@media (max-width: 900px) { :root .lp-hero .lp-hero-copy > .eyebrow { color: #a7e3e6; } }

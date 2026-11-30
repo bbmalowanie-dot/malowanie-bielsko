@@ -1,0 +1,62 @@
+/* Jedna skala typografii dla całej strony (mobile first: wartości płynnie rosną od 390 px do 1440 px).
+   Plik ładowany jako ostatni — porządkuje wielkości czcionek ze starszych arkuszy. Zmieniasz rozmiar? Zmień zmienną, nie element. */
+:root {
+  /* 6 stopni */
+  --fs-small: 14px;                                         /* etykiety, podpisy, okruszki, linki pomocnicze, stopka */
+  --fs-body:  clamp(16px, 15.63px + .095vw, 17px);          /* tekst, przyciski, tabele */
+  --fs-lead:  clamp(18px, 17.26px + .19vw, 20px);           /* opisy pod nagłówkami, pytania FAQ */
+  --fs-h3:    clamp(24px, 21.03px + .762vw, 32px);          /* tytuły kart, nagłówki na podstronach, telefon i e-mail */
+  --fs-h2:    clamp(32px, 24.57px + 1.905vw, 52px);         /* nagłówki sekcji */
+  --fs-h1:    clamp(38px, 26.86px + 2.857vw, 68px);         /* tytuł strony */
+  /* stare nazwy wskazują na wspólne stopnie */
+  --fs-micro: var(--fs-small);
+  --fs-title: var(--fs-h3);
+}
+
+/* micro */
+.eyebrow, .tiles-title, .ba-tag, .lp-calc-label, .svc-price span, .menu-contact-label, .contact-area,
+.section-kicker p, .section-kicker span, .contact-option-label, .contact-email-note, .blog-card-category, .blog-card-bottom span,
+.service-tags, .service-highlights li, .cb-consent, .cb-consent a, .wz-note, .article-meta span, .article-meta time,
+.estimate-phone > span, .estimate-email > span, .lp-hero-media figcaption,
+.about-stats span[style*="0.75rem"] { font-size: var(--fs-micro) !important; }
+
+/* small */
+.lp-hero-trust, .lp-hero-trust li, .lp-hero-trust a, .lp-hero-trust strong, .works-gallery figcaption, .service-gallery figcaption,
+.review-author, main .text-link, .back-top, .lp-calc-text, .service-tile p, .svc-price small, .svc-pricing-note, .estimate-trust li,
+.estimate-sms, .blog-topic-nav a, .article-toc a, .article-source, .article-source a, .article-breadcrumb a, .article-breadcrumb span,
+.service-breadcrumb a, .service-breadcrumb span, .site-footer, .site-footer a, .footer-tagline, .footer-brand, .footer-copyright,
+.mobile-cta a, .wz-count, .wz-card span, .contact-option label, .menu-mail, .menu-socials a { font-size: var(--fs-small) !important; }
+
+/* body */
+main p, main li, main td, main th, .lp-hero-cta, .svc-cta, .contact-action, main button, .estimate-email strong,
+.blog-all, .other-services a, .return-services, .svc-intro-links a, .svc-articles a, .article-service a, .article-related a,
+.article-related .text-link, .article-contact a, .estimate-calc-link, .intro-copy strong, .pp strong, .pp a, .pp-box strong,
+.pp-box a, .ba-card p, .menu-call, .header-quote span, .menu-toggle span { font-size: var(--fs-body) !important; }
+
+/* lead */
+.lp-hero-lead, .service-lead, .pricing-intro > p:not(.eyebrow), .blog-page-heading p:not(.eyebrow), .article-lead, .contact-lead, .estimate-process-heading > p:not(.eyebrow),
+.blog-intro, .review-card p, .svc-faq summary, .price-faq summary, .pricing-page main details summary, .wz-card strong,
+.works-heading > p:not(.eyebrow), .reviews-heading > p:not(.eyebrow) { font-size: var(--fs-lead) !important; }
+
+/* h3: tytuły kart; telefon i e-mail w kontakcie tej samej wielkości */
+.service-tile h2, .ba-card h3, .estimate-steps h3, .svc-steps h3, .feature-item h3, .service h3, .service summary h3, .blog-card h3,
+.contact-option h3, .article-faq-item h3, .lp-calc strong, .works-gallery-title, .service-estimate h2, .estimate-phone strong,
+.contact-option .contact-number, .contact-option .contact-email { font-size: var(--fs-h3) !important; }
+.contact-option .contact-number, .contact-option .contact-email { font-weight: 400; letter-spacing: -.02em; }
+
+/* title: nagłówki treści na podstronach, w artykułach, cenniku i polityce */
+.svc-block > h2, .service-specification > h2, .service-gallery h2, .svc-final h2, .other-services h2, .article-related h2,
+.price-table-wrap h2, .price-faq h2, .pricing-page main h2, .wz-title, .blog-topic-heading h2, .article-body h2, .article-faq h2,
+.article-contact h2, .pp h2, .svc-price strong { font-size: var(--fs-title) !important; }
+
+/* h2: nagłówki sekcji strony głównej + duże liczby w „Poznaj nas” */
+.works-heading h2, .reviews-heading h2, #o-nas .display-title, .display-title .muted-teal, #uslugi .services-statement,
+#wycena h2, #blog h2, .blog-section-heading h2, #kontakt .contact-title, .contact-title em,
+#o-nas .about-stats span[style*="3rem"] { font-size: var(--fs-h2) !important; }
+
+/* h1 */
+main h1, .lp-hero h1 { font-size: var(--fs-h1) !important; }
+
+/* Elementy w wąskich kartach: kafelki usług, karta kalkulatora, telefon i e-mail — stopień „lead”, pogrubiony, bez zawijania */
+.service-tile h2, .lp-calc strong, .contact-option .contact-number, .contact-option .contact-email { font-size: var(--fs-lead) !important; font-weight: 500 !important; letter-spacing: -.01em; }
+.contact-option .contact-number, .contact-option .contact-email { white-space: nowrap; }
