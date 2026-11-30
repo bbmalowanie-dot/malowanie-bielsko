@@ -216,3 +216,26 @@
   .menu-bottom { flex-wrap: nowrap; }
   .menu-dialog .appearance-settings legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* ---------- Audyt UX (mobile first): kontrast etykiet w jasnym motywie, cele dotyku ≥44px, min. 13px ---------- */
+:root:not([data-theme="dark"]) .eyebrow,
+:root:not([data-theme="dark"]) .tiles-title,
+:root:not([data-theme="dark"]) .lp-calc-label,
+:root:not([data-theme="dark"]) #kontakt .contact-area,
+:root:not([data-theme="dark"]) #o-nas .section-kicker p,
+:root:not([data-theme="dark"]) .menu-contact-label,
+:root:not([data-theme="dark"]) .svc-price span,
+:root:not([data-theme="dark"]) .service-intro .eyebrow,
+:root:not([data-theme="dark"]) .contact-option-label { color: #2c5f68; }
+
+@media (max-width: 760px) {
+  main .text-link, .service-breadcrumb a, .return-services, .contact-email, .back-top { display: inline-flex; align-items: center; min-height: 44px; }
+  .lp-hero-trust a { min-height: 44px; margin: -12px 0; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-legal { margin-top: 0; }
+  .about-stats span[style*="0.75rem"] { font-size: 13px !important; }
+}/* Wyjątki: etykiety na ciemnych sekcjach zostają jasne; sekcja kontaktu ma ciemniejsze tło — mocniejszy kolor */
+:root:not([data-theme="dark"]) #blog .eyebrow,
+:root:not([data-theme="dark"]) .contact-option:first-child .contact-option-label { color: #a7dce0; }
+:root:not([data-theme="dark"]) #kontakt .contact-area { color: #163f47; }@media (max-width: 760px) {
+  main .text-link { padding-bottom: 0; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+}
