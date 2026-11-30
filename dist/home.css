@@ -198,3 +198,9 @@
 @media (max-width: 760px) { [data-swipe] { align-items: stretch; } [data-swipe] > * { height: auto !important; margin: 0 !important; } }
 
 @media (max-width: 760px) { .estimate-process-layout > .swipe-dots { margin-top: calc(14px - 35px); } }
+
+/* „Poznaj nas” na telefonie: podpisy liczb bez wersalików, żeby mieściły się w trzech kolumnach */
+@media (max-width: 760px) {
+  #o-nas .about-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  #o-nas .about-stats span[style*="0.75rem"] { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+}
