@@ -1,0 +1,26 @@
+{
+  "_opis": "KOSZTY DO KALKULACJI OPŁACALNOŚCI w panelu /panel/ (widzi tylko właściciel). Kwoty netto. Ceny od właściciela (2026-12-01). Ekipa = właściciel + wspólnik, więc bez kosztu robocizny — panel pokazuje zarobek na osobę. Po zmianie uruchom: node scripts/generate-panel.mjs",
+
+  "ekipa": { "osoby": 2, "godzinyDziennie": 10 },
+  "dojazd": { "zlZaKm": 0.4 },
+  "sprzetZaDzien": 50,
+
+  "materialy": [
+    { "id": "farba", "name": "Farba biała", "unit": "l", "price": 20 },
+    { "id": "farbaK", "name": "Farba kolorowa", "unit": "l", "price": 24 },
+    { "id": "grunt", "name": "Grunt", "unit": "l", "price": 9 },
+    { "id": "gladz", "name": "Gładź (worek)", "unit": "worek", "price": 90 },
+    { "id": "drobG", "name": "Drobnica przy gładziach (folie, taśmy, akryle, papiery)", "unit": "m²", "price": 4 },
+    { "id": "drobM", "name": "Drobnica przy malowaniu (folie, taśmy, akryle)", "unit": "m²", "price": 2 },
+    { "id": "narozniki", "name": "Narożniki / taśma zbrojąca", "unit": "mb", "price": 3 }
+  ],
+
+  "_zuzycie": "Zużycie na 1 m² pracy z oferty. Farba: 8 m² z litra na warstwę, 2 warstwy = 0,25 l/m². Grunt: 10 m² z litra; przy gładzi z malowaniem gruntujemy 2 razy. Gładź: worek na 10 m². Klucze: mal, malk, glm (gładź + malowanie), gl (sama gładź), tasma.",
+  "zuzycie": {
+    "mal":   { "farba": 0.25, "grunt": 0.1, "drobM": 1 },
+    "malk":  { "farbaK": 0.25, "grunt": 0.1, "drobM": 1 },
+    "glm":   { "gladz": 0.1, "grunt": 0.2, "farba": 0.25, "drobG": 1 },
+    "gl":    { "gladz": 0.1, "grunt": 0.1, "drobG": 1 },
+    "tasma": { "narozniki": 1.2, "gladz": 0.03 }
+  }
+}

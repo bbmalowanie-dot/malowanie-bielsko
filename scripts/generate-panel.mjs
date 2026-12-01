@@ -21,7 +21,9 @@ const catalog = [
   { id: 'tap', name: 'Tapetowanie (tapeta klienta)', unit: 'm²', range: R.tapetowanie.stawka },
   { id: 'inna', name: '', unit: 'm²', range: null }
 ];
-const data = JSON.stringify({ catalog, minimum: R.minimalneZlecenie }).replace(/</g, '\\u003c');
+const K = JSON.parse(await readFile(resolve(root, 'content/koszty.json'), 'utf8'));
+delete K._opis; delete K._zuzycie;
+const data = JSON.stringify({ catalog, minimum: R.minimalneZlecenie, koszty: K }).replace(/</g, '\\u003c');
 
 const html = `<!doctype html>
 <html lang="pl">
@@ -33,7 +35,7 @@ const html = `<!doctype html>
 <title>Panel wycen — Malowanie Bielsko</title>
 <link rel="icon" href="../assets/logo-192.png">
 <link rel="apple-touch-icon" href="../assets/logo-192.png">
-<link rel="stylesheet" href="panel.css?v=1">
+<link rel="stylesheet" href="panel.css?v=3">
 </head>
 <body>
 <header class="pn-top">
@@ -79,6 +81,35 @@ const html = `<!doctype html>
     <label>Uwagi dla klienta<textarea id="o-uwagi" rows="3" placeholder="np. przesunięcie mebli po naszej stronie, kolory do ustalenia"></textarea></label>
     <label class="pn-check"><input type="checkbox" id="o-minimum" checked> Stosuj minimalne zlecenie</label>
   </section>
+
+  <details class="pn-card pn-costs" id="pn-costs">
+    <summary><span><strong>Kalkulacja dla mnie</strong><small>Klient tego nie widzi · trafia tylko do Twojej kopii</small></span><b id="c-zysk-head"></b></summary>
+    <h3>Czas pracy</h3>
+    <div class="pn-row3">
+      <label>Osoby<input data-c="osoby" inputmode="numeric"></label>
+      <label>Dni robocze<input data-c="dni" inputmode="decimal" placeholder="np. 15"></label>
+      <label>Godz./dzień<input data-c="godz" inputmode="decimal"></label>
+    </div>
+    <h3>Dojazd</h3>
+    <div class="pn-row3">
+      <label>Km w 1 stronę<input data-c="km" inputmode="decimal" placeholder="np. 30"></label>
+      <label>Dojazdów<input data-c="dojazdy" inputmode="numeric" placeholder="= dni"></label>
+      <label>Zł za km<input data-c="zlKm" inputmode="decimal"></label>
+    </div>
+    <h3>Sprzęt</h3>
+    <label>Amortyzacja sprzętu za dzień pracy (zł)<input data-c="sprzet" inputmode="decimal"></label>
+    <h3>Materiały</h3>
+    <p class="pn-hint" id="c-mat-hint"></p>
+    <div id="c-mats"></div>
+    <div class="pn-room-foot">
+      <button type="button" class="pn-btn pn-btn--small pn-btn--ghost" id="c-mat-auto">Przelicz z metrów</button>
+      <button type="button" class="pn-btn pn-btn--small pn-btn--ghost" id="c-mat-add">+ Materiał</button>
+    </div>
+    <h3>Inne koszty</h3>
+    <div id="c-inne"></div>
+    <button type="button" class="pn-btn pn-btn--small pn-btn--ghost" id="c-inne-add">+ Koszt (np. kontener, podnośnik)</button>
+    <div class="pn-result" id="c-result"></div>
+  </details>
 </main>
 
 <footer class="pn-bar" id="pn-bar" hidden>
@@ -109,7 +140,7 @@ const html = `<!doctype html>
 </dialog>
 
 <script id="pn-data" type="application/json">${data}</script>
-<script src="panel.js?v=1"></script>
+<script src="panel.js?v=3"></script>
 </body>
 </html>
 `;

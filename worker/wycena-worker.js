@@ -144,6 +144,7 @@ function offerEmail(q, nr, date) {
   const html = `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oferta ${esc(nr)} — Malowanie Bielsko</title>
 <style>@media print{body{background:#fff!important}.np{display:none!important}}@page{margin:14mm}</style></head><body style="margin:0;background:#e3f0ef;font-family:Arial,Helvetica,sans-serif;color:#0b3542">
 <div style="max-width:640px;margin:0 auto;padding:24px 16px">
+<!--OWNER-->
 <table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 18px"><tr>
 <td style="width:56px;padding-right:12px"><img src="${SITE}/assets/logo-192.png" width="48" height="48" alt="Malowanie Bielsko" style="display:block;border-radius:8px"></td>
 <td><strong style="font-size:17px">Malowanie Bielsko</strong><br><span style="font-size:13px;color:#467f87">Malowanie i gładzie · Bielsko-Biała i okolice</span></td>
@@ -174,6 +175,50 @@ ${q.uwagi ? `<p style="font-size:15px;line-height:1.6;margin:16px 0 0;white-spac
   return { html, text };
 }
 
+/* Kalkulacja opłacalności — tylko do kopii właściciela. */
+function parseCosts(c, netto) {
+  if (!c || typeof c !== 'object') return null;
+  const n = v => { const x = Number(v); return Number.isFinite(x) && Math.abs(x) < 1e8 ? x : 0; };
+  const mats = (Array.isArray(c.mats) ? c.mats : []).slice(0, 40).map(m => ({ name: oneLine(m.name, 80) || 'Materiał', unit: oneLine(m.unit, 8), qty: n(m.qty), price: n(m.price) })).filter(m => m.qty > 0);
+  const inne = (Array.isArray(c.inne) ? c.inne : []).slice(0, 20).map(i => ({ name: oneLine(i.name, 80) || 'Inny koszt', kwota: n(i.kwota) })).filter(i => i.kwota);
+  const rh = n(c.osoby) * n(c.dni) * n(c.godz);
+  const praca = 0; // ekipa = właściciel + wspólnik, liczymy zarobek na osobę
+  const dojazd = n(c.km) * 2 * n(c.dojazdy) * n(c.zlKm);
+  const sprzet = n(c.sprzetDzien) * n(c.dni);
+  const mat = mats.reduce((a, m) => a + m.qty * m.price, 0);
+  const inneSuma = inne.reduce((a, i) => a + i.kwota, 0);
+  const razem = praca + dojazd + sprzet + mat + inneSuma;
+  if (!razem) return null;
+  const zysk = netto - razem;
+  return { ...Object.fromEntries(['osoby', 'dni', 'godz', 'km', 'dojazdy', 'zlKm', 'sprzetDzien'].map(k => [k, n(c[k])])), mats, inne, rh, praca, dojazd, sprzet, mat, inneSuma, razem, zysk,
+    marza: netto ? zysk / netto : 0, naDzien: n(c.dni) ? zysk / n(c.dni) : 0, naGodz: rh ? zysk / rh : 0, naOsobe: n(c.osoby) ? zysk / n(c.osoby) : 0, naOsobeDzien: n(c.osoby) && n(c.dni) ? zysk / n(c.osoby) / n(c.dni) : 0 };
+}
+const dec = v => String(Math.round(v * 100) / 100).replace('.', ',');
+function ownerBlock(q, c) {
+  const td = 'padding:6px 0;border-bottom:1px solid #e6d9b8;vertical-align:top';
+  const row = (a, b, strong, color) => `<tr><td style="${td};${strong ? 'font-weight:600' : ''}">${a}</td><td style="${td};text-align:right;white-space:nowrap;${strong ? 'font-weight:600;' : ''}${color ? 'color:' + color : ''}">${b}</td></tr>`;
+  const matRows = c.mats.map(m => row(`${esc(m.name)}<br><span style="color:#6b6250;font-size:12px">${dec(m.qty)} ${esc(m.unit)} × ${dec(m.price)} zł</span>`, zlote(m.qty * m.price))).join('');
+  return `<div style="background:#fff8e6;border:2px solid #d9b45a;border-radius:12px;padding:16px 18px;margin:0 0 22px;color:#3b3220">
+<p style="margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a6d1f">Tylko dla Ciebie · klient tego nie dostał</p>
+<p style="margin:0 0 12px;font-size:22px">Zysk: <strong style="color:${c.zysk < 0 ? '#a2342b' : '#1f6b3a'}">${zlote(c.zysk)}</strong> <span style="font-size:15px">(marża ${Math.round(c.marza * 100)}%)</span></p>
+<table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">
+${row('Oferta netto', zlote(q.netto), true)}
+${row(`Czas pracy: ${dec(c.osoby)} os. × ${dec(c.dni)} dni × ${dec(c.godz)} h`, `${dec(c.rh)} h`)}
+${row(`Dojazd: ${dec(c.dojazdy)} × 2 × ${dec(c.km)} km × ${dec(c.zlKm)} zł`, zlote(c.dojazd))}
+${row(`Sprzęt: ${dec(c.dni)} dni × ${dec(c.sprzetDzien)} zł`, zlote(c.sprzet))}
+${row('Materiały razem', zlote(c.mat))}
+${c.inne.map(i => row(esc(i.name), zlote(i.kwota))).join('')}
+${row('Koszty razem', zlote(c.razem), true)}
+${row('Zysk', zlote(c.zysk), true, c.zysk < 0 ? '#a2342b' : '#1f6b3a')}
+${c.osoby > 1 ? row(`Na osobę (${dec(c.osoby)} os.)`, zlote(c.naOsobe), true) : ''}
+${c.naOsobeDzien ? row('Na osobę za dzień', zlote(c.naOsobeDzien)) : ''}
+${c.rh ? row('Na godzinę pracy (1 osoba)', zlote(c.naGodz)) : ''}
+</table>
+${c.mats.length ? `<p style="margin:16px 0 4px;font-weight:600">Zestawienie materiałów</p><table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">${matRows}${row('Razem materiały', zlote(c.mat), true)}</table>` : ''}
+${q.klient.tel ? `<p style="margin:12px 0 0;font-size:14px">Telefon klienta: <a href="tel:${esc(q.klient.tel.replace(/[^\d+]/g, ''))}" style="color:#3b3220">${esc(q.klient.tel)}</a></p>` : ''}
+</div>`;
+}
+
 async function handleOffer(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'Metoda niedozwolona' }, 405);
   if (!env.PANEL_HASLO) return json({ ok: false, error: 'Panel nie ma jeszcze ustawionego hasła (PANEL_HASLO w Cloudflare).' }, 503);
@@ -201,11 +246,20 @@ async function handleOffer(request, env) {
   if (!isEmail(q.klient.email)) return json({ ok: false, error: 'Wpisz poprawny e-mail klienta.' }, 400);
   const total = q.vat ? `${zlote(q.brutto)} brutto` : `${zlote(q.netto)} netto`;
   try {
-    await send(env, { from: env.FROM, to: [q.klient.email], bcc: [env.OWNER], reply_to: env.OWNER, subject: `Oferta nr ${nr}: ${total} — Malowanie Bielsko`, html, text });
+    await send(env, { from: env.FROM, to: [q.klient.email], reply_to: env.OWNER, subject: `Oferta nr ${nr}: ${total} — Malowanie Bielsko`, html, text });
   } catch (e) {
     console.error('Oferta nieudana', e);
     return json({ ok: false, error: 'Nie udało się wysłać maila. Spróbuj ponownie.' }, 502);
   }
+  const c = parseCosts(body.offer.koszty, q.netto);
+  try {
+    await send(env, {
+      from: env.FROM, to: [env.OWNER], reply_to: q.klient.email,
+      subject: `Kopia oferty ${nr}: ${q.klient.imie || q.klient.email} — ${total}${c ? ` · zysk ${zlote(c.zysk)} (${Math.round(c.marza * 100)}%)` : ''}`,
+      html: html.replace('<!--OWNER-->', c ? ownerBlock(q, c) : q.klient.tel ? `<p style="font-size:14px">Telefon klienta: ${esc(q.klient.tel)}</p>` : ''),
+      text: (c ? `ZYSK: ${zlote(c.zysk)} (marża ${Math.round(c.marza * 100)}%), koszty ${zlote(c.razem)}\n\n` : '') + text
+    });
+  } catch (e) { console.error('Kopia dla właściciela nieudana', e); }
   return json({ ok: true, nr, total });
 }
 

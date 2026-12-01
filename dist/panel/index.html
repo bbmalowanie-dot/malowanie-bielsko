@@ -8,7 +8,7 @@
 <title>Panel wycen — Malowanie Bielsko</title>
 <link rel="icon" href="../assets/logo-192.png">
 <link rel="apple-touch-icon" href="../assets/logo-192.png">
-<link rel="stylesheet" href="panel.css?v=1">
+<link rel="stylesheet" href="panel.css?v=3">
 </head>
 <body>
 <header class="pn-top">
@@ -54,6 +54,35 @@
     <label>Uwagi dla klienta<textarea id="o-uwagi" rows="3" placeholder="np. przesunięcie mebli po naszej stronie, kolory do ustalenia"></textarea></label>
     <label class="pn-check"><input type="checkbox" id="o-minimum" checked> Stosuj minimalne zlecenie</label>
   </section>
+
+  <details class="pn-card pn-costs" id="pn-costs">
+    <summary><span><strong>Kalkulacja dla mnie</strong><small>Klient tego nie widzi · trafia tylko do Twojej kopii</small></span><b id="c-zysk-head"></b></summary>
+    <h3>Czas pracy</h3>
+    <div class="pn-row3">
+      <label>Osoby<input data-c="osoby" inputmode="numeric"></label>
+      <label>Dni robocze<input data-c="dni" inputmode="decimal" placeholder="np. 15"></label>
+      <label>Godz./dzień<input data-c="godz" inputmode="decimal"></label>
+    </div>
+    <h3>Dojazd</h3>
+    <div class="pn-row3">
+      <label>Km w 1 stronę<input data-c="km" inputmode="decimal" placeholder="np. 30"></label>
+      <label>Dojazdów<input data-c="dojazdy" inputmode="numeric" placeholder="= dni"></label>
+      <label>Zł za km<input data-c="zlKm" inputmode="decimal"></label>
+    </div>
+    <h3>Sprzęt</h3>
+    <label>Amortyzacja sprzętu za dzień pracy (zł)<input data-c="sprzet" inputmode="decimal"></label>
+    <h3>Materiały</h3>
+    <p class="pn-hint" id="c-mat-hint"></p>
+    <div id="c-mats"></div>
+    <div class="pn-room-foot">
+      <button type="button" class="pn-btn pn-btn--small pn-btn--ghost" id="c-mat-auto">Przelicz z metrów</button>
+      <button type="button" class="pn-btn pn-btn--small pn-btn--ghost" id="c-mat-add">+ Materiał</button>
+    </div>
+    <h3>Inne koszty</h3>
+    <div id="c-inne"></div>
+    <button type="button" class="pn-btn pn-btn--small pn-btn--ghost" id="c-inne-add">+ Koszt (np. kontener, podnośnik)</button>
+    <div class="pn-result" id="c-result"></div>
+  </details>
 </main>
 
 <footer class="pn-bar" id="pn-bar" hidden>
@@ -83,7 +112,7 @@
   <ul id="pn-history-list"></ul>
 </dialog>
 
-<script id="pn-data" type="application/json">{"catalog":[{"id":"mal","name":"Malowanie na biało (2 warstwy)","unit":"m²","range":[25,32]},{"id":"malk","name":"Malowanie w kolorze (2 warstwy)","unit":"m²","range":[31,39]},{"id":"glm_gipsowy","name":"Gładź + malowanie — tynk gipsowy","unit":"m²","range":[90,100]},{"id":"glm_cementowy","name":"Gładź + malowanie — tynk cementowo-wapienny","unit":"m²","range":[100,115]},{"id":"glm_gk","name":"Gładź + malowanie — płyty G-K","unit":"m²","range":[95,105]},{"id":"glm_stare","name":"Gładź + malowanie — stare, pomalowane ściany","unit":"m²","range":[100,115]},{"id":"gl_gipsowy","name":"Sama gładź — tynk gipsowy","unit":"m²","range":[65,75]},{"id":"gl_cementowy","name":"Sama gładź — tynk cementowo-wapienny","unit":"m²","range":[75,90]},{"id":"gl_gk","name":"Sama gładź — płyty G-K","unit":"m²","range":[70,80]},{"id":"gl_stare","name":"Sama gładź — stare, pomalowane ściany","unit":"m²","range":[75,90]},{"id":"sgk_jeden","name":"Sufit G-K — jednopoziomowy","unit":"m²","range":[140,180]},{"id":"sgk_wiele","name":"Sufit G-K — wielopoziomowy / z uskokami","unit":"m²","range":[180,230]},{"id":"led","name":"Wnęka pod taśmę LED","unit":"mb","range":[120,170]},{"id":"karnisz","name":"Wnęka karniszowa","unit":"mb","range":[130,180]},{"id":"tasma","name":"Zbrojenie połączeń płyt taśmą i szpachlowanie spoin","unit":"m²","range":[20,28]},{"id":"zab","name":"Ścianka działowa / zabudowa G-K","unit":"m²","range":[150,200]},{"id":"tap","name":"Tapetowanie (tapeta klienta)","unit":"m²","range":[45,65]},{"id":"inna","name":"","unit":"m²","range":null}],"minimum":1500}</script>
-<script src="panel.js?v=1"></script>
+<script id="pn-data" type="application/json">{"catalog":[{"id":"mal","name":"Malowanie na biało (2 warstwy)","unit":"m²","range":[25,32]},{"id":"malk","name":"Malowanie w kolorze (2 warstwy)","unit":"m²","range":[31,39]},{"id":"glm_gipsowy","name":"Gładź + malowanie — tynk gipsowy","unit":"m²","range":[90,100]},{"id":"glm_cementowy","name":"Gładź + malowanie — tynk cementowo-wapienny","unit":"m²","range":[100,115]},{"id":"glm_gk","name":"Gładź + malowanie — płyty G-K","unit":"m²","range":[95,105]},{"id":"glm_stare","name":"Gładź + malowanie — stare, pomalowane ściany","unit":"m²","range":[100,115]},{"id":"gl_gipsowy","name":"Sama gładź — tynk gipsowy","unit":"m²","range":[65,75]},{"id":"gl_cementowy","name":"Sama gładź — tynk cementowo-wapienny","unit":"m²","range":[75,90]},{"id":"gl_gk","name":"Sama gładź — płyty G-K","unit":"m²","range":[70,80]},{"id":"gl_stare","name":"Sama gładź — stare, pomalowane ściany","unit":"m²","range":[75,90]},{"id":"sgk_jeden","name":"Sufit G-K — jednopoziomowy","unit":"m²","range":[140,180]},{"id":"sgk_wiele","name":"Sufit G-K — wielopoziomowy / z uskokami","unit":"m²","range":[180,230]},{"id":"led","name":"Wnęka pod taśmę LED","unit":"mb","range":[120,170]},{"id":"karnisz","name":"Wnęka karniszowa","unit":"mb","range":[130,180]},{"id":"tasma","name":"Zbrojenie połączeń płyt taśmą i szpachlowanie spoin","unit":"m²","range":[20,28]},{"id":"zab","name":"Ścianka działowa / zabudowa G-K","unit":"m²","range":[150,200]},{"id":"tap","name":"Tapetowanie (tapeta klienta)","unit":"m²","range":[45,65]},{"id":"inna","name":"","unit":"m²","range":null}],"minimum":1500,"koszty":{"ekipa":{"osoby":2,"godzinyDziennie":10},"dojazd":{"zlZaKm":0.4},"sprzetZaDzien":50,"materialy":[{"id":"farba","name":"Farba biała","unit":"l","price":20},{"id":"farbaK","name":"Farba kolorowa","unit":"l","price":24},{"id":"grunt","name":"Grunt","unit":"l","price":9},{"id":"gladz","name":"Gładź (worek)","unit":"worek","price":90},{"id":"drobG","name":"Drobnica przy gładziach (folie, taśmy, akryle, papiery)","unit":"m²","price":4},{"id":"drobM","name":"Drobnica przy malowaniu (folie, taśmy, akryle)","unit":"m²","price":2},{"id":"narozniki","name":"Narożniki / taśma zbrojąca","unit":"mb","price":3}],"zuzycie":{"mal":{"farba":0.25,"grunt":0.1,"drobM":1},"malk":{"farbaK":0.25,"grunt":0.1,"drobM":1},"glm":{"gladz":0.1,"grunt":0.2,"farba":0.25,"drobG":1},"gl":{"gladz":0.1,"grunt":0.1,"drobG":1},"tasma":{"narozniki":1.2,"gladz":0.03}}}}</script>
+<script src="panel.js?v=3"></script>
 </body>
 </html>
