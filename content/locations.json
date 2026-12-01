@@ -1,0 +1,411 @@
+{
+  "_opis": "Podstrony lokalne (SEO): /obszar-dzialania/<slug>/. Każda musi mieć WŁASNY tekst — nie kopiuj opisów między miejscowościami. Po zmianie: node scripts/generate-locations.mjs (potem generate-blog.mjs, który odświeża sitemapę).",
+  "pages": [
+    {
+      "slug": "jaworze",
+      "name": "Jaworze",
+      "loc": "w Jaworzu",
+      "villages": [
+        "Jaworze Dolne",
+        "Jaworze Średnie",
+        "Jaworze Górne",
+        "Nałęże"
+      ],
+      "lead": "Malujemy domy i mieszkania oraz robimy gładzie w całym Jaworzu — to jedna z miejscowości, z których mamy najwięcej zleceń. Pracujemy w domach jednorodzinnych, willach i pensjonatach, a przy okazji odnawiamy też drewniane drzwi i okna.",
+      "context": "Zabudowa Jaworza to głównie domy jednorodzinne — od przedwojennych willi uzdrowiskowych po nowe domy na stokach. W starszych budynkach zwykle zaczynamy od zerwania łuszczących się powłok i wyrównania ścian, w nowych — od gładzi na tynku gipsowym lub płytach G-K na poddaszu. W Jaworzu malowaliśmy m.in. garaż (ściany i sufit) oraz odnawialiśmy drewniane drzwi wejściowe i okna.",
+      "jobs": [
+        "Malowanie całych domów i poddaszy, także z wysokimi skosami",
+        "Gładzie na płytach G-K i tynkach w nowych domach",
+        "Odświeżenie wnętrz w starszych willach i pensjonatach",
+        "Renowacja drewnianych drzwi, okien i boazerii"
+      ],
+      "faq": [
+        [
+          "Czy macie realizacje w Jaworzu?",
+          "Tak. Malowaliśmy tu m.in. garaż — ściany i sufit — oraz odnawialiśmy drewniane drzwi wejściowe i okna. Zdjęcia przed i po są w galerii na tej stronie."
+        ]
+      ],
+      "photos": [
+        [
+          "malowanie-garazu-po-jaworze",
+          540,
+          "Garaż w Jaworzu po malowaniu ścian i sufitu"
+        ],
+        [
+          "renowacja-drzwi-drewnianych-po-jaworze",
+          540,
+          "Drzwi wejściowe w Jaworzu po renowacji"
+        ],
+        [
+          "renowacja-okien-drewnianych-jaworze",
+          540,
+          "Renowacja okien drewnianych w Jaworzu"
+        ],
+        [
+          "malowanie-garazu-przed",
+          540,
+          "Garaż w Jaworzu przed malowaniem"
+        ]
+      ],
+      "localPhotos": true,
+      "near": [
+        "jasienica",
+        "wilkowice",
+        "bielsko"
+      ]
+    },
+    {
+      "slug": "kozy",
+      "name": "Kozy",
+      "loc": "w Kozach",
+      "villages": [
+        "Kozy"
+      ],
+      "lead": "Malowanie domów i mieszkań oraz gładzie w Kozach to dla nas codzienność — mamy tu wielu stałych klientów i co roku kolejne zlecenia w nowych domach. Wykańczamy je od stanu deweloperskiego, a w starszych domach odświeżamy wnętrza bez wynoszenia całego dobytku.",
+      "context": "Większość naszych zleceń w Kozach dotyczy domów jednorodzinnych: tynki gipsowe albo cementowo-wapienne, poddasze z płyt G-K i duże, jasne salony z oknami tarasowymi. Przy takim świetle każda nierówność ściany jest widoczna, dlatego często polecamy gładź w standardzie Q3 lub Q4 przed malowaniem. Malujemy też mieszkania, klatki schodowe i garaże.",
+      "jobs": [
+        "Wykończenie nowego domu: gładzie, sufity i malowanie na gotowo",
+        "Gładzie Q3–Q4 pod duże przeszklenia i światło boczne",
+        "Sufity podwieszane i wnęki LED w salonach",
+        "Malowanie zamieszkanych domów pokój po pokoju"
+      ],
+      "faq": [
+        [
+          "Czy wykończycie dom w Kozach od stanu deweloperskiego?",
+          "Tak — robimy gładzie, sufity i zabudowy G-K oraz malowanie na gotowo. Ustalamy kolejność z pozostałymi ekipami (podłogi, elektryk), żeby nie trzeba było niczego poprawiać."
+        ]
+      ],
+      "near": [
+        "porabka",
+        "wilamowice",
+        "bielsko"
+      ]
+    },
+    {
+      "slug": "wilkowice",
+      "name": "Wilkowice, Bystra i Meszna",
+      "loc": "w Wilkowicach, Bystrej i Mesznej",
+      "short": "Wilkowice",
+      "villages": [
+        "Wilkowice",
+        "Bystra",
+        "Meszna"
+      ],
+      "lead": "W Wilkowicach, Bystrej i Mesznej mamy sporo zleceń — malujemy domy i mieszkania, robimy gładzie i odświeżamy pensjonaty oraz domki pod Magurką.",
+      "context": "W Bystrej i Mesznej sporo jest starszych domów z drewnianymi elementami i pensjonatów, które odświeża się między sezonami — tam liczy się szybki, czysty termin. W Wilkowicach przybywa nowych domów, w których zaczynamy od gładzi i malowania na gotowo. W budynkach pod lasem i na stokach zwracamy uwagę na wilgoć: najpierw szukamy przyczyny, potem dobieramy grunt i farbę.",
+      "jobs": [
+        "Odświeżenie pensjonatów i pokoi gościnnych między sezonami",
+        "Gładzie i malowanie w nowych domach w Wilkowicach",
+        "Malowanie klatek, korytarzy i poddaszy w starszych domach",
+        "Odnowienie drewnianych balustrad, boazerii i drzwi"
+      ],
+      "faq": [
+        [
+          "Czy pomalujecie pensjonat poza sezonem w krótkim terminie?",
+          "Tak, to częste zlecenie w Bystrej i okolicy. Ustalamy kolejność pokoi tak, żeby część obiektu mogła działać, i podajemy termin, którego się trzymamy."
+        ]
+      ],
+      "near": [
+        "buczkowice",
+        "szczyrk",
+        "jaworze"
+      ]
+    },
+    {
+      "slug": "jasienica",
+      "name": "Gmina Jasienica",
+      "loc": "w gminie Jasienica",
+      "short": "Jasienica",
+      "villages": [
+        "Jasienica",
+        "Mazańcowice",
+        "Międzyrzecze Górne",
+        "Międzyrzecze Dolne",
+        "Rudzica",
+        "Grodziec",
+        "Wieszczęta",
+        "Łazy",
+        "Świętoszówka",
+        "Bielowicko",
+        "Iłownica",
+        "Landek",
+        "Roztropice",
+        "Biery"
+      ],
+      "lead": "W gminie Jasienica malujemy domy i mieszkania oraz robimy gładzie we wszystkich 14 sołectwach — od Mazańcowic i Międzyrzecza po Grodziec i Iłownicę. Mamy stąd wielu klientów, głównie z nowych domów jednorodzinnych.",
+      "context": "W Mazańcowicach, Międzyrzeczu i Rudzicy powstało w ostatnich latach wiele nowych domów — tam najczęściej robimy gładzie i malowanie przed wprowadzeniem. W starszych, wiejskich domach w Grodźcu, Bierach czy Łazach często łączymy prace: naprawę popękanych ścian, sufit podwieszany zamiast starego i malowanie na koniec. Wycenę możemy przygotować na podstawie zdjęć, a oględziny umawiamy zwykle w ciągu kilku dni.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach w Mazańcowicach i Międzyrzeczu",
+        "Naprawa pęknięć i sufity podwieszane w starszych domach",
+        "Malowanie poddaszy i skosów na płytach G-K",
+        "Ścianki działowe G-K przy przebudowie wnętrz"
+      ],
+      "faq": [
+        [
+          "Czy dojeżdżacie do wszystkich wsi w gminie Jasienica?",
+          "Tak — do każdego z 14 sołectw, od Mazańcowic po Iłownicę i Roztropice. Wycenę można zacząć od zdjęć przesłanych SMS-em lub e-mailem."
+        ]
+      ],
+      "near": [
+        "jaworze",
+        "czechowice-dziedzice",
+        "bielsko"
+      ]
+    },
+    {
+      "slug": "czechowice-dziedzice",
+      "name": "Czechowice-Dziedzice",
+      "loc": "w Czechowicach-Dziedzicach",
+      "villages": [
+        "Czechowice-Dziedzice",
+        "Ligota",
+        "Bronów",
+        "Zabrzeg"
+      ],
+      "lead": "W Czechowicach-Dziedzicach mamy dużo zleceń — malujemy mieszkania w blokach i kamienicach, robimy gładzie, a w Ligocie, Bronowie i Zabrzegu malujemy i wykańczamy domy jednorodzinne.",
+      "context": "W mieszkaniach w blokach najczęściej trafiamy na popękane sufity, nierówne ściany po latach malowania i stare tapety. Wtedy robimy gładź na całości albo naprawiamy pęknięcia taśmą i szpachlą, a potem malujemy na gotowo. W zamieszkanym mieszkaniu pracujemy pokój po pokoju, okrywamy meble i podłogi i sprzątamy po sobie każdego dnia. W nowych domach w Ligocie i Zabrzegu robimy gładzie i malowanie przed wprowadzeniem.",
+      "jobs": [
+        "Gładzie i malowanie mieszkań w blokach, także zamieszkanych",
+        "Naprawa popękanych sufitów i ścian przed malowaniem",
+        "Zdzieranie tapet i wyrównanie ścian pod farbę",
+        "Wykończenie nowych domów w Ligocie, Bronowie i Zabrzegu"
+      ],
+      "faq": [
+        [
+          "Czy zrobicie gładzie w zamieszkanym mieszkaniu w bloku?",
+          "Tak. Okrywamy meble i podłogi, oddzielamy pomieszczenie folią i pracujemy etapami, pokój po pokoju. Po każdym dniu sprzątamy, żeby dało się normalnie mieszkać."
+        ]
+      ],
+      "photos": [
+        [
+          "mieszkanie-pekniety-sufit-przed",
+          540,
+          "Przed: popękany sufit w mieszkaniu w bloku"
+        ],
+        [
+          "mieszkanie-gladzie-sufit-gk-w-trakcie",
+          540,
+          "W trakcie: szpachlowanie ścian i sufitu"
+        ],
+        [
+          "mieszkanie-gladzie-malowanie-po",
+          540,
+          "Po: gładkie, białe ściany i sufit"
+        ],
+        [
+          "poddasze-okno-dachowe-malowanie",
+          540,
+          "Pokój na poddaszu po malowaniu"
+        ]
+      ],
+      "near": [
+        "bestwina",
+        "jasienica",
+        "bielsko"
+      ]
+    },
+    {
+      "slug": "bestwina",
+      "name": "Gmina Bestwina",
+      "loc": "w gminie Bestwina",
+      "short": "Bestwina",
+      "villages": [
+        "Bestwina",
+        "Bestwinka",
+        "Janowice",
+        "Kaniów"
+      ],
+      "lead": "W Bestwinie, Bestwince, Janowicach i Kaniowie regularnie malujemy domy i mieszkania oraz robimy gładzie — zarówno w nowych domach wykańczanych od zera, jak i w tych, które po latach wymagają odświeżenia.",
+      "context": "Gmina Bestwina ma spokojną, głównie jednorodzinną zabudowę, a w ostatnich latach dużo nowych domów, zwłaszcza w Bestwinie i Janowicach. W nowych budynkach najczęściej robimy gładzie na tynkach i płytach G-K oraz malowanie na gotowo. W starszych domach sprawdzamy, czy ściany nie mają zawilgoceń przy fundamentach i oknach — przy terenach z wysokim poziomem wód gruntowych to częsty problem, który trzeba rozwiązać przed malowaniem.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach",
+        "Malowanie całych domów i poddaszy",
+        "Przygotowanie zawilgoconych ścian: osuszenie, grunt, odpowiednia farba",
+        "Sufity podwieszane i zabudowy G-K"
+      ],
+      "faq": [
+        [
+          "Czy pomalujecie ścianę, na której była wilgoć?",
+          "Tak, ale najpierw trzeba usunąć przyczynę zawilgocenia i poczekać, aż ściana wyschnie. Potem stosujemy grunt i farbę przeznaczone do takich miejsc. Na wycenie powiemy szczerze, czy samo malowanie wystarczy."
+        ]
+      ],
+      "near": [
+        "czechowice-dziedzice",
+        "kozy",
+        "wilamowice"
+      ]
+    },
+    {
+      "slug": "buczkowice",
+      "name": "Gmina Buczkowice",
+      "loc": "w gminie Buczkowice",
+      "short": "Buczkowice",
+      "villages": [
+        "Buczkowice",
+        "Rybarzowice",
+        "Godziszka",
+        "Kalna"
+      ],
+      "lead": "W Buczkowicach, Rybarzowicach, Godziszce i Kalnej mamy wielu klientów — malujemy domy i mieszkania, robimy gładzie i odświeżamy domy letniskowe oraz obiekty na wynajem.",
+      "context": "W gminie Buczkowice dominuje zabudowa jednorodzinna, a coraz więcej domów powstaje z myślą o wynajmie turystycznym. W takich wnętrzach liczy się trwała, zmywalna farba i krótki termin. W domach na stokach Magurki i Skrzycznego częste są poddasza ze skosami i drewnianymi elementami — malujemy je i odnawiamy drewno w jednym zleceniu.",
+      "jobs": [
+        "Malowanie domów i poddaszy ze skosami",
+        "Gładzie i malowanie w nowych domach",
+        "Odświeżenie domów i apartamentów na wynajem",
+        "Renowacja drewnianych balustrad, schodów i boazerii"
+      ],
+      "faq": [
+        [
+          "Jaką farbę polecacie do domu na wynajem?",
+          "Zmywalną, o wysokiej odporności na szorowanie — ślady i zabrudzenia da się wtedy zmyć bez ponownego malowania. Dobierzemy konkretną farbę przy wycenie."
+        ]
+      ],
+      "near": [
+        "szczyrk",
+        "wilkowice",
+        "jaworze"
+      ]
+    },
+    {
+      "slug": "szczyrk",
+      "name": "Szczyrk",
+      "loc": "w Szczyrku",
+      "villages": [
+        "Szczyrk",
+        "Biła",
+        "Salmopol",
+        "Czyrna"
+      ],
+      "lead": "W Szczyrku malujemy domy, mieszkania, apartamenty i pensjonaty oraz robimy gładzie — to jedna z miejscowości, z których co sezon mamy sporo zleceń, najczęściej przed przyjazdem kolejnych gości.",
+      "context": "W obiektach turystycznych ściany zużywają się szybciej: obicia od walizek i nart, ślady na korytarzach, zabrudzenia przy łóżkach. Dlatego stosujemy farby odporne na szorowanie, a uszkodzenia najpierw szpachlujemy, żeby po malowaniu nie było ich widać. Pracujemy w ustalonych terminach, pokój po pokoju, tak żeby obiekt mógł przyjmować gości. W domach w Szczyrku często odnawiamy też drewno — boazerie, balustrady i drzwi.",
+      "jobs": [
+        "Odświeżenie apartamentów i pensjonatów między sezonami",
+        "Malowanie korytarzy i klatek farbą odporną na szorowanie",
+        "Gładzie i malowanie w nowych apartamentach",
+        "Renowacja drewnianych boazerii, balustrad i drzwi"
+      ],
+      "faq": [
+        [
+          "Czy możecie pracować etapami, żeby obiekt w Szczyrku działał?",
+          "Tak. Ustalamy kolejność pokoi i godziny prac, a każde pomieszczenie oddajemy posprzątane i gotowe dla gości."
+        ]
+      ],
+      "near": [
+        "buczkowice",
+        "wilkowice",
+        "bielsko"
+      ]
+    },
+    {
+      "slug": "porabka",
+      "name": "Gmina Porąbka",
+      "loc": "w gminie Porąbka",
+      "short": "Porąbka",
+      "villages": [
+        "Porąbka",
+        "Czaniec",
+        "Kobiernice",
+        "Bujaków"
+      ],
+      "lead": "W Porąbce, Czańcu, Kobiernicach i Bujakowie regularnie malujemy domy i mieszkania oraz robimy gładzie — w nowych domach jednorodzinnych i w domach letniskowych nad Jeziorem Międzybrodzkim.",
+      "context": "W Czańcu i Kobiernicach przybywa nowych domów, w których najczęściej robimy gładzie i malowanie przed wprowadzeniem. W domach letniskowych i starszych budynkach przy Sole zaczynamy od oceny podłoża — po latach wilgoci i przerw w ogrzewaniu farba potrafi się łuszczyć, więc trzeba ją usunąć i zagruntować ścianę, zanim pomalujemy ją od nowa.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach w Czańcu i Kobiernicach",
+        "Odświeżenie domów letniskowych i drewnianych wnętrz",
+        "Usunięcie łuszczącej się farby i ponowne malowanie",
+        "Sufity podwieszane i zabudowy G-K"
+      ],
+      "faq": [
+        [
+          "Farba łuszczy się w domu letniskowym — czy wystarczy przemalować?",
+          "Zwykle nie. Najpierw usuwamy odspojone warstwy, wyrównujemy i gruntujemy ścianę, a dopiero potem malujemy. Inaczej nowa farba odpadnie razem ze starą."
+        ]
+      ],
+      "near": [
+        "kozy",
+        "wilamowice",
+        "bielsko"
+      ]
+    },
+    {
+      "slug": "wilamowice",
+      "name": "Gmina Wilamowice",
+      "loc": "w gminie Wilamowice",
+      "short": "Wilamowice",
+      "villages": [
+        "Wilamowice",
+        "Pisarzowice",
+        "Hecznarowice",
+        "Dankowice",
+        "Stara Wieś"
+      ],
+      "lead": "W Wilamowicach, Pisarzowicach, Hecznarowicach, Dankowicach i Starej Wsi mamy wielu klientów — malujemy domy i mieszkania oraz robimy gładzie, zarówno w nowych domach, jak i w tych do odświeżenia.",
+      "context": "W Pisarzowicach i Hecznarowicach powstaje dużo nowych domów, często z dużymi przeszkleniami i otwartą strefą dzienną — tam polecamy gładź w standardzie Q3–Q4 i malowanie natryskowe, które daje równą powłokę na dużych ścianach. W Wilamowicach i Dankowicach częściej odświeżamy starsze domy: naprawiamy pęknięcia, zmieniamy kolory i malujemy klatki schodowe.",
+      "jobs": [
+        "Gładzie Q3–Q4 i malowanie natryskowe w nowych domach",
+        "Wykończenie domu od stanu deweloperskiego",
+        "Odświeżenie starszych domów i zmiana kolorów",
+        "Malowanie klatek schodowych i wysokich ścian"
+      ],
+      "faq": [
+        [
+          "Czy malowanie natryskowe sprawdzi się w nowym domu?",
+          "W pustym domu przed wprowadzeniem — tak. Natrysk daje równą powłokę bez smug na dużych ścianach i jest szybszy. W umeblowanym wnętrzu częściej malujemy wałkiem."
+        ]
+      ],
+      "near": [
+        "kozy",
+        "bestwina",
+        "porabka"
+      ]
+    }
+  ],
+  "further": [
+    {
+      "dir": "Na zachód, w stronę Cieszyna",
+      "places": [
+        "Skoczów",
+        "Chybie",
+        "Strumień",
+        "Brenna",
+        "Ustroń",
+        "Goleszów",
+        "Cieszyn",
+        "Hażlach",
+        "Dębowiec"
+      ]
+    },
+    {
+      "dir": "Na północ, w stronę Pszczyny",
+      "places": [
+        "Goczałkowice-Zdrój",
+        "Pszczyna",
+        "Miedźna",
+        "Pawłowice"
+      ]
+    },
+    {
+      "dir": "Na wschód, w stronę Kęt i Oświęcimia",
+      "places": [
+        "Kęty",
+        "Andrychów",
+        "Brzeszcze",
+        "Oświęcim",
+        "Czernichów",
+        "Międzybrodzie Bialskie"
+      ]
+    },
+    {
+      "dir": "Na południe, w stronę Żywca",
+      "places": [
+        "Łodygowice",
+        "Lipowa",
+        "Żywiec",
+        "Gilowice",
+        "Świnna",
+        "Radziechowy-Wieprz",
+        "Węgierska Górka"
+      ]
+    }
+  ]
+}

@@ -94,12 +94,12 @@ for (const service of services) {
   <title>${seoTitle}</title>
   <link rel="icon" type="image/png" href="../../assets/logo-192.png">
   <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="../../service-pages.css?v=4">
+  <link rel="stylesheet" href="../../service-pages.css?v=5">
   <link rel="stylesheet" href="../../brand-theme.css">
   <link rel="stylesheet" href="../../blog-contact.css">
   <link rel="stylesheet" href="../../appearance.css?v=9">
   <link rel="stylesheet" href="../../layout-refinements.css?v=24">
-  <link rel="stylesheet" href="../../typography.css?v=4">
+  <link rel="stylesheet" href="../../typography.css?v=5">
   <script src="../../app.js?v=9" defer></script>
   <script type="application/ld+json">${schema}</script>
 </head>
@@ -162,7 +162,7 @@ ${articles.length ? `        <section class="svc-block" aria-labelledby="article
     </div>
 ${gallery(service.slug)}    <section class="svc-final" aria-labelledby="finalTitle">
       <h2 id="finalTitle">${escape(service.label)} w Bielsku-Białej i okolicach — umów bezpłatną wycenę</h2>
-      <p>Pracujemy w Bielsku-Białej i okolicach — m.in. w Jaworzu, Czechowicach-Dziedzicach, Kozach, Wilkowicach i Szczyrku. Większe zlecenia realizujemy też dalej, np. w Cieszynie.</p>
+      <p>Pracujemy w Bielsku-Białej i okolicach — m.in. <a href="../../obszar-dzialania/jaworze/">w Jaworzu</a>, <a href="../../obszar-dzialania/czechowice-dziedzice/">Czechowicach-Dziedzicach</a>, <a href="../../obszar-dzialania/kozy/">Kozach</a>, <a href="../../obszar-dzialania/wilkowice/">Wilkowicach</a> i <a href="../../obszar-dzialania/szczyrk/">Szczyrku</a>. Większe zlecenia realizujemy też dalej — <a href="../../obszar-dzialania/">zobacz cały obszar działania</a>.</p>
       ${ctaButtons()}
     </section>
     <nav class="other-services" aria-labelledby="otherServicesTitle">

@@ -60,3 +60,8 @@ main h1, .lp-hero h1 { font-size: var(--fs-h1) !important; }
 /* Elementy w wąskich kartach: kafelki usług, karta kalkulatora, telefon i e-mail — stopień „lead”, pogrubiony, bez zawijania */
 .service-tile h2, .lp-calc strong, .contact-option .contact-number, .contact-option .contact-email { font-size: var(--fs-lead) !important; font-weight: 500 !important; letter-spacing: -.01em; }
 .contact-option .contact-number, .contact-option .contact-email { white-space: nowrap; }
+/* Podstrony lokalne */
+.loc-offer h3, .loc-further h3 { font-size: var(--fs-lead) !important; }
+.loc-cards strong { font-size: var(--fs-lead) !important; }
+.loc-offer p, .loc-context, .loc-near, .loc-near a, .loc-cards span, .loc-further p { font-size: var(--fs-body) !important; }
+.loc-cards small { font-size: var(--fs-small) !important; }

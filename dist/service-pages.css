@@ -132,3 +132,46 @@
 .svc-intro-links a::after { content: " →"; color: #387a83; }
 [data-theme="dark"] .svc-intro-links a::after { color: #a7dce0; }
 .service-gallery { scroll-margin-top: calc(var(--header-height, 121px) + 16px); }
+/* ---------- Podstrony lokalne (obszar działania) ---------- */
+.loc-offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.loc-offer article { display: flex; flex-direction: column; gap: 8px; padding: 22px 20px; border: 1px solid #d3e3e4; border-radius: 10px; background: #f4f9f8; }
+.loc-offer h3 { margin: 0; font-weight: 500; line-height: 1.25; }
+.loc-offer p { margin: 0; color: #4b6570; line-height: 1.6; }
+.loc-offer .loc-price { color: inherit; font-weight: 600; }
+.loc-offer .text-link { margin-top: auto; padding-top: 6px; }
+.location-page .svc-pricing-note { margin: 16px 0 0; }
+.loc-context { margin: 0 0 18px; line-height: 1.7; color: #4b6570; max-width: 720px; }
+.loc-villages { margin: 0 0 18px; }
+.loc-near { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.loc-near span { flex-basis: 100%; color: #4b6570; margin-bottom: 2px; }
+.loc-near a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #ccdedf; border-radius: 6px; color: inherit; text-decoration: none; transition: background .2s, border-color .2s; }
+.loc-near a:hover { background: #edf6f5; border-color: var(--teal); }
+.loc-near a:last-child { border-style: dashed; }
+[data-theme="dark"] .loc-near a { border-color: #3d6b78; }
+.loc-hub { padding-top: 40px; }
+.loc-hub + .loc-hub { border-top: 1px solid #dfe8e9; }
+.loc-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.loc-cards a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 18px 16px; border: 1px solid #ccdedf; border-radius: 10px; color: inherit; text-decoration: none; transition: background .2s, border-color .2s; }
+.loc-cards a:hover { background: #edf6f5; border-color: var(--teal); }
+.loc-cards strong { font-weight: 600; }
+.loc-cards strong::after { content: " →"; color: #387a83; }
+.loc-cards span { color: #4b6570; line-height: 1.5; }
+.loc-cards small { margin-top: auto; padding-top: 6px; color: #467a82; font-weight: 600; }
+.loc-further { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin: 0 0 18px; }
+.loc-further h3 { margin: 0 0 4px; font-weight: 600; }
+.loc-further p { margin: 0; color: #4b6570; line-height: 1.65; }
+.loc-hub-gap { height: 56px; }
+.svc-final p a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .loc-offer, .loc-further { grid-template-columns: 1fr; }
+  .loc-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .loc-cards a { padding: 14px; }
+  .loc-cards span { display: none; }
+}
+[data-theme="dark"] .loc-offer article { background: #17394a; border-color: #2e5866; }
+[data-theme="dark"] .loc-offer p, [data-theme="dark"] .loc-context, [data-theme="dark"] .loc-near span, [data-theme="dark"] .loc-cards span, [data-theme="dark"] .loc-further p { color: var(--dark-muted, #b9d0d4); }
+[data-theme="dark"] .loc-offer .loc-price { color: inherit; }
+[data-theme="dark"] .loc-cards a { border-color: #3d6b78; }
+[data-theme="dark"] .loc-cards a:hover { background: #1b414e; }
+[data-theme="dark"] .loc-cards strong::after, [data-theme="dark"] .loc-cards small { color: #a7dce0; }
+[data-theme="dark"] .loc-hub + .loc-hub { border-color: #2e5866; }

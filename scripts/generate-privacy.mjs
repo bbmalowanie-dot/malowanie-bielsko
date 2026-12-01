@@ -36,12 +36,12 @@ const html = `<!doctype html>
   <title>Polityka prywatności — Malowanie Bielsko</title>
   <link rel="icon" type="image/png" href="../assets/logo-192.png">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../service-pages.css?v=4">
+  <link rel="stylesheet" href="../service-pages.css?v=5">
   <link rel="stylesheet" href="../brand-theme.css">
   <link rel="stylesheet" href="../blog-contact.css">
   <link rel="stylesheet" href="../appearance.css?v=9">
   <link rel="stylesheet" href="../layout-refinements.css?v=24">
-  <link rel="stylesheet" href="../typography.css?v=4">
+  <link rel="stylesheet" href="../typography.css?v=5">
   <style>
     .pp { max-width: 820px; padding: 40px 0 70px; }
     .pp h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; margin: 0 0 14px; }
