@@ -46,12 +46,16 @@ function relatedPosts(post) {
   const candidates=[...(post.related??[]).map(slug=>postBySlug.get(slug)),...posts.filter(p=>topicOf(p)===topicOf(post)),...posts];
   return [...new Map(candidates.filter(p=>p.slug!==post.slug).map(p=>[p.slug,p])).values()].slice(0,3);
 }
+// [tekst](/sciezka/) w treści → link wewnętrzny (tylko ścieżki zaczynające się od /)
+const inline = text => esc(text).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const plain = text => String(text).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '$1');
 function renderSection(section) {
   const sources=section.sources??(section.source?[section.source]:[]);
-  return `<section id="${esc(section.id)}"><h2>${esc(section.heading)}</h2>${(section.paragraphs??[]).map(p=>`<p>${esc(p)}</p>`).join('')}${section.items?`<ul>${section.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${sources.map(source=>`<p class="article-source">Więcej informacji: <a href="${esc(source.url)}">${esc(source.label)}</a>.</p>`).join('')}</section>`;
+  const table=section.table?`<div class="article-table"><table><thead><tr>${section.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${section.table.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+  return `<section id="${esc(section.id)}"><h2>${esc(section.heading)}</h2>${(section.paragraphs??[]).map(p=>`<p>${inline(p)}</p>`).join('')}${table}${section.items?`<ul>${section.items.map(item=>`<li>${inline(item)}</li>`).join('')}</ul>`:''}${(section.after??[]).map(p=>`<p>${inline(p)}</p>`).join('')}${sources.map(source=>`<p class="article-source">Więcej informacji: <a href="${esc(source.url)}">${esc(source.label)}</a>.</p>`).join('')}</section>`;
 }
 function renderFaq(post) {
-  return post.faq?.length?`<section id="faq" class="article-faq"><h2>Najczęstsze pytania</h2>${post.faq.map(q=>`<div class="article-faq-item"><h3>${esc(q.question)}</h3><p>${esc(q.answer)}</p></div>`).join('')}</section>`:'';
+  return post.faq?.length?`<section id="faq" class="article-faq"><h2>Najczęstsze pytania</h2>${post.faq.map(q=>`<div class="article-faq-item"><h3>${esc(q.question)}</h3><p>${inline(q.answer)}</p></div>`).join('')}</section>`:'';
 }
 const featured=[...posts.filter(p=>p.featured),...posts.filter(p=>!p.featured)].slice(0,3);
 home = home.replace(/<!-- BLOG_CARDS_START -->[\s\S]*?<!-- BLOG_CARDS_END -->/,`<!-- BLOG_CARDS_START -->\n      ${cards('blog/',featured)}\n      <!-- BLOG_CARDS_END -->`);
@@ -71,7 +75,7 @@ function shell({title,description,path,prefix,body,schema}) {
 <title>${esc(title)} — Malowanie Bielsko</title>
 <meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${origin}${path}">
 <meta property="og:title" content="${esc(title)} — Malowanie Bielsko"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${path==='/blog/'?'website':'article'}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/logo-transparent.png">
-<link rel="icon" type="image/png" href="${prefix}assets/logo-192.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css"><link rel="stylesheet" href="${prefix}appearance.css?v=9"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=24"><link rel="stylesheet" href="${prefix}typography.css?v=5"><script src="${prefix}app.js?v=9" defer></script>
+<link rel="icon" type="image/png" href="${prefix}assets/logo-192.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css?v=3"><link rel="stylesheet" href="${prefix}appearance.css?v=9"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=24"><link rel="stylesheet" href="${prefix}typography.css?v=5"><script src="${prefix}app.js?v=9" defer></script>
 ${jsonLd(schema)}
 </head><body class="blog-page"><a href="#main" class="skip-link">Przejdź do treści</a>
 ${header}

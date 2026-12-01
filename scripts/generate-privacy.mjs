@@ -38,7 +38,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../service-pages.css?v=5">
   <link rel="stylesheet" href="../brand-theme.css">
-  <link rel="stylesheet" href="../blog-contact.css">
+  <link rel="stylesheet" href="../blog-contact.css?v=3">
   <link rel="stylesheet" href="../appearance.css?v=9">
   <link rel="stylesheet" href="../layout-refinements.css?v=24">
   <link rel="stylesheet" href="../typography.css?v=5">

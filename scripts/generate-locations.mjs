@@ -67,7 +67,7 @@ const shell = ({ p, path, title, description, schema, body }) => {
   <link rel="stylesheet" href="${p}styles.css">
   <link rel="stylesheet" href="${p}service-pages.css?v=5">
   <link rel="stylesheet" href="${p}brand-theme.css">
-  <link rel="stylesheet" href="${p}blog-contact.css">
+  <link rel="stylesheet" href="${p}blog-contact.css?v=3">
   <link rel="stylesheet" href="${p}appearance.css?v=9">
   <link rel="stylesheet" href="${p}layout-refinements.css?v=24">
   <link rel="stylesheet" href="${p}typography.css?v=5">

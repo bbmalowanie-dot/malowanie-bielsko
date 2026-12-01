@@ -173,12 +173,12 @@
   },
   {
     "slug": "malowanie-scian-sufitow-cena-wycena",
-    "title": "Malowanie ścian i sufitów — co wpływa na cenę za m²?",
+    "title": "Ile kosztuje malowanie mieszkania? Cena za m² i przykłady",
     "category": "Malowanie wnętrz",
     "topic": "malowanie",
     "featured": true,
-    "description": "Od czego zależy cena malowania ścian i sufitów? Sprawdź, jak porównać oferty, policzyć powierzchnię i przygotować dane do bezpłatnej wyceny.",
-    "lead": "Sama stawka za metr kwadratowy nie mówi jeszcze, ile będzie kosztować malowanie mieszkania. Znaczenie ma zakres przygotowania, powierzchnia ścian i sufitów, wybrana farba oraz warunki pracy. Ten poradnik pomoże Ci porównać oferty i zadać właściwe pytania przed zamówieniem usługi.",
+    "description": "Ile kosztuje malowanie mieszkania 40, 50 czy 60 m²? Cena za m² od 25 zł z materiałem, przykładowe wyliczenia i to, co wpływa na końcową kwotę.",
+    "lead": "Malowanie mieszkania w Bielsku-Białej i okolicach kosztuje u nas od 25 do 32 zł netto za m² ścian i sufitów — z farbą, gruntem, zabezpieczeniem i sprzątaniem. Poniżej znajdziesz przykładowe kwoty dla mieszkań różnej wielkości oraz to, co może je podnieść lub obniżyć.",
     "date": "2026-11-24",
     "service": "malowanie",
     "serviceLabel": "Sprawdź ofertę malowania ścian i sufitów",
@@ -194,6 +194,57 @@
         "paragraphs": [
           "Powierzchnia podłogi nie jest powierzchnią ścian. Do wstępnego oszacowania prostokątnego pokoju można pomnożyć jego obwód przez wysokość, a sufit policzyć osobno. Skosy, wnęki, szpalety oraz sposób rozliczania otworów trzeba już uzgodnić w wycenie.",
           "Przykład obliczeniowy, nie oferta cenowa: pokój 4 × 5 m i wysokości 2,6 m ma 46,8 m² ścian przed uwzględnieniem otworów oraz 20 m² sufitu. Łącznie daje to 66,8 m² powierzchni, choć jego podłoga ma tylko 20 m². Właśnie dlatego sam metraż mieszkania nie wystarcza do dokładnej kalkulacji."
+        ]
+      },
+      {
+        "id": "przyklady",
+        "heading": "Ile kosztuje malowanie mieszkania — przykłady",
+        "paragraphs": [
+          "Do szybkiego oszacowania przyjmujemy, że na każdy m² podłogi przypada ok. 3,4 m² ścian i sufitów (przy wysokości ok. 2,6 m). Kwoty poniżej dotyczą malowania na biało, dwiema warstwami, z gruntowaniem i materiałem, bez napraw i gładzi. To ceny netto — dla mieszkań najczęściej doliczasz 8% VAT."
+        ],
+        "table": {
+          "head": [
+            "Mieszkanie",
+            "Ściany i sufity",
+            "Puste",
+            "Zamieszkane"
+          ],
+          "rows": [
+            [
+              "30 m²",
+              "102 m²",
+              "2550–3250 zł",
+              "2950–3750 zł"
+            ],
+            [
+              "40 m²",
+              "136 m²",
+              "3400–4350 zł",
+              "3900–5000 zł"
+            ],
+            [
+              "50 m²",
+              "170 m²",
+              "4250–5450 zł",
+              "4900–6250 zł"
+            ],
+            [
+              "60 m²",
+              "204 m²",
+              "4850–6200 zł",
+              "5550–7150 zł"
+            ],
+            [
+              "80 m²",
+              "272 m²",
+              "6450–8250 zł",
+              "7450–9500 zł"
+            ]
+          ]
+        },
+        "after": [
+          "Białe ściany z jednym kolorem akcentowym to ok. 12% więcej, 2–3 kolory — ok. 22% więcej. Minimalna wartość zlecenia to 1500 zł.",
+          "Kwotę dla swojego mieszkania — z kolorami, wysokością i stanem wnętrza — policzysz w [kalkulatorze wyceny](/cennik/#kalkulator). Zakres i sposób pracy opisujemy na stronie [malowania ścian i sufitów](/uslugi/malowanie/)."
         ]
       },
       {
@@ -242,14 +293,19 @@
     ],
     "faq": [
       {
-        "question": "Czy można dokładnie wycenić malowanie wyłącznie na podstawie powierzchni mieszkania?",
-        "answer": "Nie wystarcza ona do określenia wszystkich kosztów. Potrzebne są co najmniej powierzchnie przeznaczone do malowania, stan podłoża i zakres przygotowania. Zdjęcia oraz pomiary pomagają doprecyzować ofertę."
+        "question": "Ile kosztuje malowanie mieszkania 50 m²?",
+        "answer": "Mieszkanie 50 m² to zwykle ok. 170 m² ścian i sufitów. Malowanie na biało z materiałem kosztuje wtedy orientacyjnie 4250–5450 zł netto w pustym mieszkaniu i 4900–6250 zł w zamieszkanym. Dokładną kwotę podajemy po oględzinach."
       },
       {
-        "question": "Czy cena za m² zawsze zawiera farbę i grunt?",
-        "answer": "Nie należy tego zakładać. Oferta powinna wprost wskazywać, które materiały są wliczone i kto odpowiada za ich zakup. Przy porównywaniu wycen sprawdź również zabezpieczenie i sprzątnięcie."
+        "question": "Czy cena za m² zawiera farbę i grunt?",
+        "answer": "U nas tak — wszystkie ceny są z materiałem: farbą, gruntem, taśmami i foliami. Porównując oferty innych firm, sprawdź, czy materiał jest wliczony, bo to częsta różnica w cenie."
+      },
+      {
+        "question": "Czy można wycenić malowanie tylko na podstawie metrażu mieszkania?",
+        "answer": "Orientacyjnie tak, dokładnie nie. Potrzebna jest powierzchnia ścian i sufitów, stan podłoża i liczba kolorów. Zdjęcia i pomiar pozwalają podać cenę, która się nie zmieni."
       }
-    ]
+    ],
+    "modified": "2026-12-01"
   },
   {
     "slug": "gruntowanie-scian-przed-malowaniem-i-gladzia",
@@ -848,5 +904,558 @@
       }
     ],
     "topic": "planowanie"
+  },
+  {
+    "slug": "ile-kosztuja-gladzie-cena-za-m2",
+    "title": "Ile kosztują gładzie za m²? Ceny i przykłady dla mieszkania",
+    "category": "Gładzie i szpachlowanie",
+    "topic": "gladzie",
+    "featured": true,
+    "description": "Cena gładzi za m²: od 65 zł z materiałem, z malowaniem od 90 zł. Zobacz przykładowe koszty dla mieszkań 30–80 m² i od czego zależy cena.",
+    "lead": "Gładzie w Bielsku-Białej i okolicach kosztują u nas od 65 zł netto za m² na tynku gipsowym, a gładź razem z malowaniem na gotowo — od 90 zł za m². Cena zależy przede wszystkim od podłoża i stanu ścian. Poniżej konkretne kwoty i przykłady dla całych mieszkań.",
+    "date": "2026-12-01",
+    "service": "gladzie",
+    "serviceLabel": "Zobacz, jak robimy gładzie",
+    "related": [
+      "gladzie-gipsowe-czy-polimerowe",
+      "szpachlowanie-q1-q2-q3-q4",
+      "ile-trwa-malowanie-i-gladzie"
+    ],
+    "sections": [
+      {
+        "id": "cennik",
+        "heading": "Cena gładzi za m² w zależności od podłoża",
+        "paragraphs": [
+          "Najwięcej o cenie mówi to, na czym robimy gładź. Gładki tynk gipsowy wymaga mniej pracy niż stara, wielokrotnie malowana ściana albo chropowaty tynk cementowo-wapienny."
+        ],
+        "table": {
+          "head": [
+            "Podłoże",
+            "Sama gładź",
+            "Gładź + malowanie"
+          ],
+          "rows": [
+            [
+              "Tynk gipsowy",
+              "65–75 zł/m²",
+              "90–100 zł/m²"
+            ],
+            [
+              "Tynk cementowo-wapienny",
+              "75–90 zł/m²",
+              "100–115 zł/m²"
+            ],
+            [
+              "Płyty G-K",
+              "70–80 zł/m²",
+              "95–105 zł/m²"
+            ],
+            [
+              "Stare, pomalowane ściany",
+              "75–90 zł/m²",
+              "100–115 zł/m²"
+            ]
+          ]
+        },
+        "after": [
+          "Ceny są netto, z materiałem — masą, gruntem, narożnikami i siatką. Dla mieszkań i domów najczęściej obowiązuje 8% VAT."
+        ]
+      },
+      {
+        "id": "przyklady",
+        "heading": "Ile kosztują gładzie w całym mieszkaniu?",
+        "paragraphs": [
+          "Przyjmujemy, że mieszkanie ma ok. 3,4 m² ścian i sufitów na każdy m² podłogi. Przykład dla tynku gipsowego, w pustym mieszkaniu:"
+        ],
+        "table": {
+          "head": [
+            "Mieszkanie",
+            "Ściany i sufity",
+            "Sama gładź",
+            "Gładź + malowanie"
+          ],
+          "rows": [
+            [
+              "30 m²",
+              "102 m²",
+              "6650–7650 zł",
+              "9200–10 200 zł"
+            ],
+            [
+              "40 m²",
+              "136 m²",
+              "8850–10 200 zł",
+              "12 250–13 600 zł"
+            ],
+            [
+              "50 m²",
+              "170 m²",
+              "11 050–12 750 zł",
+              "15 300–17 000 zł"
+            ],
+            [
+              "60 m²",
+              "204 m²",
+              "12 600–14 550 zł",
+              "17 450–19 400 zł"
+            ],
+            [
+              "80 m²",
+              "272 m²",
+              "16 800–19 400 zł",
+              "23 250–25 850 zł"
+            ]
+          ]
+        },
+        "after": [
+          "Jeśli gładź ma być tylko na ścianach, a sufity są w dobrym stanie, kwota spada mniej więcej o jedną trzecią. Swoje wnętrze policzysz w [kalkulatorze wyceny](/cennik/#kalkulator)."
+        ]
+      },
+      {
+        "id": "od-czego-zalezy",
+        "heading": "Od czego zależy końcowa cena gładzi?",
+        "items": [
+          "rodzaj i stan podłoża — pęknięcia, odspojona farba, stare tapety;",
+          "standard wykończenia: Q3 wystarcza pod większość farb, Q4 jest potrzebny przy świetle bocznym i matowych farbach;",
+          "czy mieszkanie jest puste, czy trzeba pracować wokół mebli;",
+          "wysokość pomieszczeń i liczba skosów, wnęk i ościeży;",
+          "łączny metraż — przy większych zleceniach cena za m² spada."
+        ],
+        "after": [
+          "Różnicę między standardami opisujemy w artykule [Szpachlowanie Q1–Q4](/blog/szpachlowanie-q1-q2-q3-q4/), a wybór masy w poradniku [gładź gipsowa czy polimerowa](/blog/gladzie-gipsowe-czy-polimerowe/)."
+        ]
+      },
+      {
+        "id": "czy-warto",
+        "heading": "Czy gładź zawsze jest potrzebna?",
+        "paragraphs": [
+          "Nie. Dobrze zatarty tynk gipsowy w nowym mieszkaniu często można malować bezpośrednio — wychodzi taniej. Gładź opłaca się, gdy ściany są krzywe, popękane, po tapetach albo gdy w pomieszczeniu jest dużo światła z boku, które wyciąga każdą nierówność.",
+          "Na wycenie mówimy szczerze, czy gładź jest potrzebna, czy wystarczy naprawa pęknięć i malowanie. Więcej o samej usłudze przeczytasz na stronie [gładzie gipsowe i polimerowe](/uslugi/gladzie/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Ile kosztuje gładź w mieszkaniu 50 m²?",
+        "answer": "Na tynku gipsowym, na ścianach i sufitach (ok. 170 m²), sama gładź to orientacyjnie 11 050–12 750 zł netto, a gładź z malowaniem na gotowo 15 300–17 000 zł."
+      },
+      {
+        "question": "Czy w cenie gładzi jest materiał?",
+        "answer": "Tak. Podajemy ceny z materiałem — masą szpachlową, gruntem, narożnikami i siatką. Nie musisz niczego kupować sam."
+      },
+      {
+        "question": "Dlaczego gładź na starych ścianach jest droższa?",
+        "answer": "Bo najpierw trzeba usunąć odspojoną farbę, zagruntować podłoże i często wypełnić pęknięcia. To dodatkowe godziny pracy, zanim położymy pierwszą warstwę gładzi."
+      }
+    ]
+  },
+  {
+    "slug": "ile-trwa-malowanie-i-gladzie",
+    "title": "Ile trwa malowanie mieszkania i robienie gładzi?",
+    "category": "Planowanie i wycena",
+    "topic": "planowanie",
+    "description": "Ile trwa malowanie mieszkania, a ile gładzie? Orientacyjne terminy dla mieszkań i domów, czas schnięcia oraz to, co wydłuża i skraca prace.",
+    "lead": "To jedno z pierwszych pytań przy każdej wycenie. Czas prac zależy od metrażu, stanu ścian i tego, czy mieszkanie jest puste. Poniżej orientacyjne terminy z naszej praktyki — dokładny harmonogram zawsze podajemy na piśmie przy wycenie.",
+    "date": "2026-12-01",
+    "service": "malowanie",
+    "serviceLabel": "Zobacz, jak wygląda malowanie u nas",
+    "related": [
+      "ile-kosztuja-gladzie-cena-za-m2",
+      "wykonczenie-mieszkania-kolejnosc-prac",
+      "jak-przygotowac-mieszkanie-do-malowania"
+    ],
+    "sections": [
+      {
+        "id": "malowanie",
+        "heading": "Ile trwa samo malowanie?",
+        "paragraphs": [
+          "Przy równych ścianach, bez gładzi, orientacyjnie:"
+        ],
+        "table": {
+          "head": [
+            "Wnętrze",
+            "Puste",
+            "Zamieszkane"
+          ],
+          "rows": [
+            [
+              "Pokój 15–20 m²",
+              "1 dzień",
+              "1–2 dni"
+            ],
+            [
+              "Mieszkanie 40–50 m²",
+              "2–3 dni",
+              "3–5 dni"
+            ],
+            [
+              "Mieszkanie 60–80 m²",
+              "3–4 dni",
+              "5–7 dni"
+            ],
+            [
+              "Dom 120–150 m²",
+              "5–7 dni",
+              "7–10 dni"
+            ]
+          ]
+        },
+        "after": [
+          "W pustym wnętrzu możemy malować natryskowo kilka pomieszczeń naraz, dlatego idzie wyraźnie szybciej. W zamieszkanym pracujemy pokój po pokoju i za każdym razem przenosimy i okrywamy meble. Różnice opisujemy w artykule [natrysk czy wałek](/blog/malowanie-natryskowe-czy-walkiem/)."
+        ]
+      },
+      {
+        "id": "gladzie",
+        "heading": "Ile trwają gładzie?",
+        "paragraphs": [
+          "Gładź to kilka etapów: gruntowanie, pierwsza i druga warstwa, schnięcie, szlifowanie, poprawki i ponowne gruntowanie. Każda warstwa musi wyschnąć, więc tego nie da się mocno przyspieszyć."
+        ],
+        "table": {
+          "head": [
+            "Wnętrze",
+            "Gładź + malowanie"
+          ],
+          "rows": [
+            [
+              "Pokój 15–20 m²",
+              "3–4 dni"
+            ],
+            [
+              "Mieszkanie 40–50 m²",
+              "7–10 dni roboczych"
+            ],
+            [
+              "Mieszkanie 60–80 m²",
+              "10–14 dni roboczych"
+            ],
+            [
+              "Dom 120–150 m²",
+              "3–4 tygodnie"
+            ]
+          ]
+        },
+        "after": [
+          "W chłodnym i wilgotnym wnętrzu, np. w nowym domu zimą, schnięcie trwa dłużej. Wtedy pomaga ogrzewanie i wietrzenie, ale nie suszenie nagrzewnicą skierowaną na ścianę."
+        ]
+      },
+      {
+        "id": "co-wydluza",
+        "heading": "Co wydłuża, a co skraca prace?",
+        "items": [
+          "wydłuża: popękane ściany i sufity, stare tapety, ciemne kolory do przemalowania na jasne, kilka kolorów w jednym pokoju;",
+          "wydłuża: wysokie pomieszczenia, skosy i dużo okien;",
+          "skraca: puste mieszkanie, jeden kolor i dostęp do wnętrza przez cały dzień;",
+          "skraca: dobre zgranie z innymi ekipami — elektryk i hydraulik kończą przed nami, podłogi wchodzą po nas."
+        ],
+        "after": [
+          "Kolejność wszystkich prac wykończeniowych opisaliśmy w artykule [kolejność prac przy wykończeniu mieszkania](/blog/wykonczenie-mieszkania-kolejnosc-prac/)."
+        ]
+      },
+      {
+        "id": "termin",
+        "heading": "Jak ustalamy termin?",
+        "paragraphs": [
+          "Po oględzinach podajemy datę rozpoczęcia i liczbę dni pracy. Termin zapisujemy w kosztorysie i się go trzymamy. Jeśli w trakcie wyjdzie coś nieprzewidzianego — np. odpadający tynk pod starą farbą — mówimy o tym od razu, zanim cokolwiek zmienimy.",
+          "Orientacyjną cenę możesz sprawdzić od razu w [kalkulatorze wyceny](/cennik/#kalkulator), a zakres prac na stronach [malowania](/uslugi/malowanie/) i [gładzi](/uslugi/gladzie/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy da się pomalować mieszkanie w jeden weekend?",
+        "answer": "Pojedynczy pokój — tak. Całe mieszkanie 50 m² zwykle zajmuje 2–3 dni w pustym wnętrzu, więc weekend to za mało, chyba że ściany są w bardzo dobrym stanie i zostaje jeden kolor."
+      },
+      {
+        "question": "Ile schnie gładź przed malowaniem?",
+        "answer": "Zależy od grubości warstw, temperatury i wentylacji — zwykle od jednego do kilku dni. Malujemy dopiero wtedy, gdy gładź jest sucha, przeszlifowana i zagruntowana."
+      },
+      {
+        "question": "Czy mogę mieszkać w trakcie gładzi?",
+        "answer": "Tak, jeśli pracujemy etapami. Oddzielamy pomieszczenie folią i odkurzamy pył z szlifowania na bieżąco, ale przez kilka dni trzeba liczyć się z wyłączeniem danego pokoju."
+      }
+    ]
+  },
+  {
+    "slug": "pekajacy-sufit-co-zrobic-przed-malowaniem",
+    "title": "Pękający sufit — co zrobić przed malowaniem?",
+    "category": "Przygotowanie ścian",
+    "topic": "gladzie",
+    "description": "Pęknięcia na suficie wracają po malowaniu? Sprawdź, skąd się biorą, jak je naprawić siatką lub taśmą i kiedy lepiej zrobić gładź albo sufit podwieszany.",
+    "lead": "Pęknięcia na suficie to częsty problem w blokach z wielkiej płyty i w starszych domach. Zamalowanie ich farbą prawie nigdy nie pomaga — po kilku miesiącach rysy wracają. Wyjaśniamy, skąd się biorą i jak naprawić je na stałe.",
+    "date": "2026-12-01",
+    "service": "gladzie",
+    "serviceLabel": "Zobacz, jak robimy gładzie i naprawy",
+    "related": [
+      "ile-kosztuja-gladzie-cena-za-m2",
+      "gruntowanie-scian-przed-malowaniem-i-gladzia",
+      "sufit-podwieszany-gk-planowanie"
+    ],
+    "sections": [
+      {
+        "id": "przyczyny",
+        "heading": "Skąd się biorą pęknięcia na suficie?",
+        "items": [
+          "styki płyt stropowych w blokach — płyty pracują przy zmianach temperatury, a spoina pęka zawsze w tym samym miejscu;",
+          "stara, gruba warstwa farby lub kredy, która traci przyczepność;",
+          "osiadanie budynku albo drgania, np. przy ruchliwej ulicy;",
+          "zbyt szybko wysuszony tynk lub gładź, położone bez gruntu;",
+          "zawilgocenie — po zalaniu od sąsiada sufit często pęka i się łuszczy."
+        ]
+      },
+      {
+        "id": "naprawa",
+        "heading": "Jak naprawić pęknięcia, żeby nie wróciły?",
+        "paragraphs": [
+          "Najpierw poszerzamy i oczyszczamy rysę, usuwamy luźne fragmenty i gruntujemy. Potem wklejamy taśmę lub siatkę zbrojącą i szpachlujemy szerzej niż samo pęknięcie, żeby naprężenia rozłożyły się na większej powierzchni. Na końcu szlifujemy, gruntujemy i malujemy cały sufit, a nie tylko miejsce naprawy — inaczej łata będzie widoczna."
+        ]
+      },
+      {
+        "id": "kiedy-gladz",
+        "heading": "Kiedy naprawa nie wystarczy?",
+        "paragraphs": [
+          "Jeśli pęknięć jest dużo, tworzą siatkę albo farba odchodzi płatami, lepiej zrobić gładź na całym suficie — często z siatką zbrojącą zatopioną w pierwszej warstwie. Ceny opisujemy w artykule [ile kosztują gładzie](/blog/ile-kosztuja-gladzie-cena-za-m2/).",
+          "Gdy strop wyraźnie pracuje albo jest bardzo krzywy, rozwiązaniem bywa [sufit podwieszany z płyt G-K](/uslugi/sufity-zabudowy-gk/) — zasłania stary strop i nie przenosi jego ruchów."
+        ]
+      },
+      {
+        "id": "czego-unikac",
+        "heading": "Czego nie robić?",
+        "items": [
+          "nie zamalowuj pęknięć samą farbą ani akrylem z tubki na całej długości — rysa wróci i będzie bardziej widoczna;",
+          "nie szpachluj na mokrym suficie po zalaniu — najpierw musi wyschnąć;",
+          "nie maluj tylko fragmentu sufitu — różnica w odcieniu i fakturze będzie widoczna pod światło."
+        ],
+        "after": [
+          "Wyślij nam zdjęcie sufitu, a powiemy, czy wystarczy naprawa, czy potrzebna jest gładź. Zakres usługi opisujemy na stronie [gładzie i szpachlowanie](/uslugi/gladzie/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy akryl wystarczy do pęknięć na suficie?",
+        "answer": "Do pojedynczej, wąskiej rysy w narożniku między ścianą a sufitem — czasem tak. Na pęknięciach na środku sufitu akryl zwykle się nie sprawdza, bo szybko widać go pod farbą. Lepsza jest taśma lub siatka i szpachla."
+      },
+      {
+        "question": "Dlaczego pęknięcie wróciło po malowaniu?",
+        "answer": "Najczęściej dlatego, że było tylko zamalowane albo zaszpachlowane bez zbrojenia. Pracujący styk płyt stropowych trzeba wzmocnić taśmą lub siatką."
+      }
+    ]
+  },
+  {
+    "slug": "wilgoc-grzyb-na-scianie-czy-mozna-malowac",
+    "title": "Wilgoć i grzyb na ścianie — czy można malować?",
+    "category": "Przygotowanie ścian",
+    "topic": "malowanie",
+    "description": "Czarne plamy w narożnikach, zacieki, łuszcząca się farba? Sprawdź, kiedy można malować zawilgoconą ścianę, jak usunąć grzyb i jaką farbę wybrać.",
+    "lead": "Ciemne plamy w narożnikach, przy oknach albo za szafą to zwykle grzyb, który pojawia się tam, gdzie jest wilgoć. Samo zamalowanie go nie rozwiąże problemu — wróci po kilku tygodniach. Najpierw trzeba usunąć przyczynę, potem podłoże, a dopiero na końcu malować.",
+    "date": "2026-12-01",
+    "service": "malowanie",
+    "serviceLabel": "Zobacz, jak przygotowujemy ściany do malowania",
+    "related": [
+      "gruntowanie-scian-przed-malowaniem-i-gladzia",
+      "pekajacy-sufit-co-zrobic-przed-malowaniem",
+      "jaka-farba-ile-warstw-do-mieszkania"
+    ],
+    "sections": [
+      {
+        "id": "przyczyna",
+        "heading": "Najpierw przyczyna, potem pędzel",
+        "items": [
+          "skraplanie pary wodnej — słaba wentylacja, szczelne okna, suszenie prania w mieszkaniu;",
+          "mostki termiczne — zimne narożniki, nadproża, styk ściany ze stropem;",
+          "zawilgocenie od zewnątrz — nieszczelny dach, rynny, brak izolacji fundamentów;",
+          "zalanie — od sąsiada, z instalacji albo po nieszczelnym oknie."
+        ],
+        "after": [
+          "Jeśli przyczyny nie usuniesz, żadna farba nie pomoże. Na wycenie oglądamy ścianę i mówimy, czy problem wygląda na wentylację, czy na przeciek, który najpierw musi naprawić np. dekarz lub hydraulik."
+        ]
+      },
+      {
+        "id": "usuwanie",
+        "heading": "Jak przygotowujemy ścianę z grzybem?",
+        "paragraphs": [
+          "Zaatakowane miejsca myjemy preparatem grzybobójczym i zostawiamy do zadziałania. Odspojoną farbę i zmurszały tynk usuwamy do zdrowego podłoża. Ściana musi dobrze wyschnąć — to może potrwać od kilku dni do kilku tygodni po zalaniu. Potem gruntujemy, uzupełniamy ubytki i dopiero wtedy malujemy.",
+          "Więcej o samym gruntowaniu przeczytasz w artykule [gruntowanie ścian przed malowaniem](/blog/gruntowanie-scian-przed-malowaniem-i-gladzia/)."
+        ]
+      },
+      {
+        "id": "farba",
+        "heading": "Jaka farba na ścianę po wilgoci?",
+        "paragraphs": [
+          "W łazienkach, kuchniach i miejscach narażonych na parę stosujemy farby o podwyższonej odporności na wilgoć i szorowanie, z dodatkami ograniczającymi rozwój pleśni. Na zacieki po zalaniu najpierw dajemy farbę lub grunt izolujący plamy — inaczej zaciek przebije przez nową warstwę.",
+          "W starych budynkach z tynkami wapiennymi lepiej sprawdzają się farby paroprzepuszczalne, które pozwalają ścianie oddychać."
+        ]
+      },
+      {
+        "id": "kiedy-malowac",
+        "heading": "Kiedy można malować?",
+        "paragraphs": [
+          "Gdy przyczyna wilgoci jest usunięta, ściana jest sucha w dotyku i nie ma na niej świeżych plam, a podłoże jest oczyszczone i zagruntowane. Jeśli nie masz pewności, wyślij zdjęcia — doradzimy, co zrobić najpierw. Zakres naszej usługi opisujemy na stronie [malowanie ścian i sufitów](/uslugi/malowanie/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy farba antygrzybiczna wystarczy?",
+        "answer": "Sama nie. Ogranicza rozwój pleśni na powierzchni, ale jeśli ściana dalej jest wilgotna, grzyb wróci. Najpierw przyczyna, potem preparat grzybobójczy, grunt i farba."
+      },
+      {
+        "question": "Jak zamalować zaciek po zalaniu?",
+        "answer": "Po wyschnięciu ściany trzeba pokryć zaciek farbą lub gruntem izolującym plamy, a potem pomalować całą ścianę lub sufit. Zwykła farba nie zakryje zacieku na stałe."
+      }
+    ]
+  },
+  {
+    "slug": "mieszkanie-od-dewelopera-gladzie-malowanie-koszty",
+    "title": "Mieszkanie od dewelopera — gładzie, malowanie i koszty wykończenia ścian",
+    "category": "Planowanie remontu",
+    "topic": "planowanie",
+    "description": "Odbierasz mieszkanie w stanie deweloperskim? Sprawdź, czy trzeba robić gładzie, ile kosztuje przygotowanie i malowanie ścian i w jakiej kolejności to zaplanować.",
+    "lead": "Stan deweloperski to zwykle tynki gipsowe lub cementowo-wapienne, gotowe instalacje i wylewki. Ściany trzeba jednak przygotować do malowania — i tu pojawia się pytanie, czy gładź jest konieczna, ile to kosztuje i kiedy wpuścić ekipę.",
+    "date": "2026-12-01",
+    "service": "prace-wykonczeniowe",
+    "serviceLabel": "Zobacz, jak wykańczamy mieszkania",
+    "related": [
+      "wykonczenie-mieszkania-kolejnosc-prac",
+      "ile-kosztuja-gladzie-cena-za-m2",
+      "szpachlowanie-q1-q2-q3-q4"
+    ],
+    "sections": [
+      {
+        "id": "odbior",
+        "heading": "Na co patrzeć przy odbiorze ścian?",
+        "items": [
+          "proste narożniki i równe ściany — przyłóż długą łatę albo poziomicę, szczególnie przy oknach;",
+          "rysy i pęknięcia tynku, zwłaszcza nad drzwiami i oknami;",
+          "zabrudzenia, zacieki i wilgotne miejsca;",
+          "jakość tynku przy gniazdkach, włącznikach i ościeżach."
+        ],
+        "after": [
+          "Usterki tynku zgłoś deweloperowi w protokole odbioru — naprawa jest wtedy po jego stronie, a nie Twojej."
+        ]
+      },
+      {
+        "id": "czy-gladz",
+        "heading": "Czy w nowym mieszkaniu trzeba robić gładź?",
+        "paragraphs": [
+          "Nie zawsze. Dobrze zatarty tynk gipsowy wystarczy pod malowanie na biało i jasne kolory — wtedy koszt to samo gruntowanie i malowanie, od 25 zł/m². Gładź warto zrobić, gdy ściany są nierówne, gdy planujesz farby głęboko matowe lub ciemne, oświetlenie liniowe LED albo duże okna, które dają światło z boku.",
+          "Na tynku cementowo-wapiennym gładź jest praktycznie konieczna, jeśli ściany mają być gładkie — ten tynk ma wyraźną fakturę. Cena gładzi z malowaniem na takim podłożu to od 100 zł/m². Szczegóły w artykule [ile kosztują gładzie](/blog/ile-kosztuja-gladzie-cena-za-m2/)."
+        ]
+      },
+      {
+        "id": "koszty",
+        "heading": "Ile kosztuje przygotowanie i malowanie ścian?",
+        "paragraphs": [
+          "Przykład dla mieszkania 50 m² (ok. 170 m² ścian i sufitów), ceny netto z materiałem:"
+        ],
+        "table": {
+          "head": [
+            "Zakres",
+            "Orientacyjny koszt"
+          ],
+          "rows": [
+            [
+              "Gruntowanie i malowanie na biało (bez gładzi)",
+              "4250–5450 zł"
+            ],
+            [
+              "Gładź na tynku gipsowym + malowanie",
+              "15 300–17 000 zł"
+            ],
+            [
+              "Gładź na tynku cementowo-wapiennym + malowanie",
+              "17 000–19 550 zł"
+            ]
+          ]
+        },
+        "after": [
+          "Do tego ewentualnie sufit podwieszany, wnęki LED czy ścianki G-K. Swój wariant policzysz w [kalkulatorze wyceny](/cennik/#kalkulator)."
+        ]
+      },
+      {
+        "id": "kolejnosc",
+        "heading": "Kiedy wpuścić malarzy?",
+        "paragraphs": [
+          "Gładzie i malowanie robimy po instalacjach elektrycznych i hydraulicznych, po zabudowach G-K, a przed podłogami, drzwiami i meblami na wymiar. Ostatnią warstwę farby często kładziemy już po montażu podłóg i drzwi — wtedy wszelkie otarcia z montażu znikają.",
+          "Pełną kolejność prac opisujemy w artykule [kolejność prac przy wykończeniu mieszkania](/blog/wykonczenie-mieszkania-kolejnosc-prac/), a nasz zakres na stronie [prace wykończeniowe](/uslugi/prace-wykonczeniowe/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy można malować świeży tynk w nowym mieszkaniu?",
+        "answer": "Dopiero po wyschnięciu. Tynk gipsowy schnie szybciej, cementowo-wapienny potrzebuje znacznie więcej czasu. Przed malowaniem sprawdzamy wilgotność ściany i gruntujemy ją."
+      },
+      {
+        "question": "Co jest tańsze: gładź czy dobre malowanie tynku?",
+        "answer": "Malowanie tynku jest wyraźnie tańsze, ale daje gorszy efekt na nierównych ścianach i przy świetle bocznym. Na wycenie pokazujemy obie opcje i mówimy szczerze, co ma sens w Twoim mieszkaniu."
+      }
+    ]
+  },
+  {
+    "slug": "jaka-farba-ile-warstw-do-mieszkania",
+    "title": "Jaka farba do mieszkania i ile warstw trzeba położyć?",
+    "category": "Malowanie wnętrz",
+    "topic": "malowanie",
+    "description": "Lateksowa, ceramiczna czy akrylowa? Mat czy satyna? Sprawdź, jaką farbę wybrać do salonu, kuchni i łazienki, ile warstw położyć i kiedy potrzebny jest grunt.",
+    "lead": "Dobra farba to połowa efektu, druga połowa to przygotowanie ściany i liczba warstw. Wyjaśniamy, czym różnią się popularne farby, co wybrać do poszczególnych pomieszczeń i dlaczego dwie warstwy to standard, a nie fanaberia.",
+    "date": "2026-12-01",
+    "service": "malowanie",
+    "serviceLabel": "Zobacz, jak malujemy ściany i sufity",
+    "related": [
+      "malowanie-scian-sufitow-cena-wycena",
+      "gruntowanie-scian-przed-malowaniem-i-gladzia",
+      "malowanie-natryskowe-czy-walkiem"
+    ],
+    "sections": [
+      {
+        "id": "rodzaje",
+        "heading": "Jakie farby stosuje się w mieszkaniach?",
+        "items": [
+          "lateksowa — najpopularniejsza, dobra odporność na szorowanie, wiele odcieni; uniwersalna do pokoi i korytarzy;",
+          "ceramiczna — bardzo odporna na zabrudzenia i mycie; dobra do kuchni, przedpokoju, pokoju dziecka;",
+          "akrylowa — tańsza, sprawdza się na sufitach i w pomieszczeniach, gdzie ściany nie są narażone na zabrudzenia;",
+          "do kuchni i łazienek — z podwyższoną odpornością na wilgoć i parę;",
+          "mineralne i silikatowe — paroprzepuszczalne, na stare tynki wapienne w kamienicach."
+        ]
+      },
+      {
+        "id": "mat-satyna",
+        "heading": "Mat, półmat czy satyna?",
+        "paragraphs": [
+          "Głęboki mat najlepiej maskuje drobne nierówności i wygląda elegancko, ale wymaga dobrze przygotowanej ściany — najlepiej gładzi w standardzie Q3–Q4. Satyna łatwiej się myje, ale podkreśla każdą nierówność pod światło. W większości mieszkań wybieramy mat lub półmat o wysokiej klasie odporności na szorowanie. Standardy przygotowania ścian opisujemy w artykule [szpachlowanie Q1–Q4](/blog/szpachlowanie-q1-q2-q3-q4/)."
+        ]
+      },
+      {
+        "id": "warstwy",
+        "heading": "Ile warstw farby trzeba położyć?",
+        "paragraphs": [
+          "Standardem są dwie warstwy na zagruntowanym podłożu. Jedna warstwa prawie nigdy nie daje równego koloru — widać pasy i prześwity, szczególnie pod światło. Trzecia bywa potrzebna przy zmianie koloru z ciemnego na jasny, przy intensywnych kolorach (np. czerwienie, ciemne granaty) i na świeżych gładziach, które mocno chłoną farbę.",
+          "W naszej cenie od m² zawsze są dwie warstwy i gruntowanie. Jeśli potrzebna jest trzecia, mówimy o tym przy wycenie — nie w trakcie prac."
+        ]
+      },
+      {
+        "id": "grunt",
+        "heading": "Kiedy potrzebny jest grunt?",
+        "paragraphs": [
+          "Grunt wyrównuje chłonność ściany, dzięki czemu farba kładzie się równo i lepiej trzyma. Jest konieczny na nowych tynkach i gładziach, na ścianach po szpachlowaniu i na starych, pylących powłokach. Szczegóły w artykule [gruntowanie ścian](/blog/gruntowanie-scian-przed-malowaniem-i-gladzia/).",
+          "Farbę możesz wybrać sam albo zdać się na nas — kupujemy materiał w cenie usługi. Zakres i ceny malowania znajdziesz na stronie [malowanie ścian i sufitów](/uslugi/malowanie/), a orientacyjną kwotę w [kalkulatorze](/cennik/#kalkulator)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy jedna warstwa dobrej farby wystarczy?",
+        "answer": "Rzadko. Nawet farby o wysokim kryciu dają równy kolor dopiero po dwóch warstwach. Jedna warstwa może wystarczyć tylko przy odświeżaniu tego samego, jasnego koloru na równym podłożu."
+      },
+      {
+        "question": "Jaka farba na sufit?",
+        "answer": "Najczęściej biała, głęboko matowa farba sufitowa — dobrze maskuje nierówności i nie odbija światła lamp. W kuchni i łazience wybieramy wersję odporną na wilgoć."
+      },
+      {
+        "question": "Czy mogę kupić farbę sam?",
+        "answer": "Możesz, ale nie musisz — nasze ceny są z materiałem. Jeśli masz wybraną konkretną farbę lub kolor z wzornika, po prostu go uwzględnimy."
+      }
+    ]
   }
 ]
