@@ -1,5 +1,5 @@
 /* Worker strony malowaniebielsko.pl (konfiguracja: /wrangler.jsonc).
-   Obsługuje POST /api/wycena, pozostałe adresy oddaje plikom strony z dist/.
+   Obsługuje POST /api/wycena (formularz na stronie) i POST /api/oferta (panel wycen /panel/), pozostałe adresy oddaje plikom strony z dist/.
    1) wysyła zgłoszenie (ze zdjęciami) do właściciela (OWNER → Email Routing → prywatny Gmail),
    2) wysyła klientowi potwierdzenie z podsumowaniem wstępnej wyceny i informacjami „co dalej”.
    Wysyłka przez Resend — domena malowaniebielsko.pl zweryfikowana w Resend.
@@ -86,6 +86,129 @@ ${quote.notes.map(n => `<p style="font-size:13px;color:#405e69;margin:10px 0 0">
   return { html, text };
 }
 
+/* ---------- Panel wycen właściciela (/panel/ → POST /api/oferta) ----------
+   Hasło: sekret PANEL_HASLO (Cloudflare → Worker → Settings → Variables and Secrets).
+   Kwoty liczymy tutaj od nowa z ilości i stawek — przeglądarka podaje tylko dane wejściowe. */
+const MINIMUM = 1500;
+const sha = async v => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v))));
+async function sameSecret(a, b) {
+  const [x, y] = await Promise.all([sha(a), sha(b)]);
+  let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
+  return d === 0;
+}
+const zlote = n => zl(n) + ' zł';
+const qtyFmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
+
+function parseOffer(o) {
+  if (!o || typeof o !== 'object') return null;
+  const n = (v, max) => { const x = Number(v); return Number.isFinite(x) && x >= 0 && x <= max ? x : 0; };
+  const k = o.klient || {};
+  const rooms = (Array.isArray(o.rooms) ? o.rooms : []).slice(0, 30).map(r => ({
+    name: oneLine(r.name, 60) || 'Pomieszczenie',
+    lines: (Array.isArray(r.lines) ? r.lines : []).slice(0, 40).map(l => ({ name: oneLine(l.name, 120), qty: n(l.qty, 100000), unit: ['m²', 'mb', 'szt.', 'kpl.'].includes(l.unit) ? l.unit : 'm²', rate: n(l.rate, 100000) }))
+      .filter(l => l.name && l.qty > 0).map(l => ({ ...l, sum: Math.round(l.qty * l.rate * 100) / 100 }))
+  })).filter(r => r.lines.length);
+  if (!rooms.length) return null;
+  const korekta = Math.max(-50, Math.min(100, Number(o.korekta) || 0));
+  const base = rooms.reduce((a, r) => a + r.lines.reduce((b, l) => b + l.sum, 0), 0);
+  let netto = Math.round(base * (1 + korekta / 100));
+  const minimum = !!o.minimum && netto > 0 && netto < MINIMUM;
+  if (minimum) netto = MINIMUM;
+  const vat = [0, 8, 23].includes(Number(o.vat)) ? Number(o.vat) : 8;
+  return {
+    klient: { imie: oneLine(k.imie, 80), email: oneLine(k.email, 120), tel: oneLine(k.tel, 30), adres: oneLine(k.adres, 140) },
+    rooms, base, korekta, netto, minimum, vat, vatKwota: Math.round(netto * vat / 100), brutto: Math.round(netto * (1 + vat / 100)),
+    termin: oneLine(o.termin, 80), czas: oneLine(o.czas, 80), waznosc: Math.round(n(o.waznosc, 365)) || 30, uwagi: clean(o.uwagi, 1500)
+  };
+}
+
+function offerEmail(q, nr, date) {
+  const first = q.klient.imie ? esc(q.klient.imie.split(' ')[0]) : '';
+  const td = 'padding:8px 0;border-bottom:1px solid #d5e6e8;vertical-align:top';
+  const roomsHtml = q.rooms.map(r => `<tr><td colspan="2" style="padding:16px 0 4px;font-size:16px;font-weight:600;border-bottom:2px solid #9fc6cb">${esc(r.name)}</td></tr>` +
+    r.lines.map(l => `<tr><td style="${td}">${esc(l.name)}<br><span style="color:#5b7680;font-size:13px">${qtyFmt(l.qty)} ${esc(l.unit)} × ${qtyFmt(l.rate)} zł</span></td><td style="${td};text-align:right;white-space:nowrap;font-weight:600">${zlote(l.sum)}</td></tr>`).join('')).join('');
+  const row = (label, value, strong) => `<tr><td style="padding:6px 0;${strong ? 'font-size:18px;font-weight:600' : 'color:#405e69'}">${label}</td><td style="padding:6px 0;text-align:right;white-space:nowrap;${strong ? 'font-size:18px;font-weight:600' : ''}">${value}</td></tr>`;
+  const sums = [
+    q.korekta || q.minimum ? row('Suma pozycji', zlote(q.base)) : '',
+    q.korekta ? row(q.korekta < 0 ? `Rabat ${Math.abs(q.korekta)}%` : `Dopłata ${q.korekta}%`, (q.korekta < 0 ? '− ' : '+ ') + zlote(Math.abs(Math.round(q.base * q.korekta / 100)))) : '',
+    q.minimum ? row('Minimalna wartość zlecenia', zlote(MINIMUM)) : '',
+    row(q.vat ? 'Razem netto' : 'Razem (netto)', zlote(q.netto), !q.vat),
+    q.vat ? row(`VAT ${q.vat}%`, zlote(q.vatKwota)) + row('Razem brutto', zlote(q.brutto), true) : ''
+  ].join('');
+  const facts = [
+    q.klient.adres && ['Miejsce prac', q.klient.adres],
+    q.termin && ['Termin rozpoczęcia', q.termin],
+    q.czas && ['Czas prac', q.czas],
+    ['Oferta ważna', `${q.waznosc} dni`]
+  ].filter(Boolean).map(([a, b]) => `<tr><td style="padding:4px 12px 4px 0;color:#405e69;white-space:nowrap;vertical-align:top">${a}</td><td style="padding:4px 0">${esc(b)}</td></tr>`).join('');
+  const html = `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oferta ${esc(nr)} — Malowanie Bielsko</title>
+<style>@media print{body{background:#fff!important}.np{display:none!important}}@page{margin:14mm}</style></head><body style="margin:0;background:#e3f0ef;font-family:Arial,Helvetica,sans-serif;color:#0b3542">
+<div style="max-width:640px;margin:0 auto;padding:24px 16px">
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 18px"><tr>
+<td style="width:56px;padding-right:12px"><img src="${SITE}/assets/logo-192.png" width="48" height="48" alt="Malowanie Bielsko" style="display:block;border-radius:8px"></td>
+<td><strong style="font-size:17px">Malowanie Bielsko</strong><br><span style="font-size:13px;color:#467f87">Malowanie i gładzie · Bielsko-Biała i okolice</span></td>
+<td style="text-align:right;font-size:13px;color:#405e69;white-space:nowrap">Oferta nr ${esc(nr)}<br>${esc(date)}</td></tr></table>
+<h1 style="font-size:24px;font-weight:400;margin:0 0 12px">Dzień dobry${first ? ', ' + first : ''}!</h1>
+<p style="font-size:16px;line-height:1.6;margin:0 0 20px">Dziękujemy za możliwość wyceny. Poniżej przesyłamy ofertę na uzgodniony zakres prac. Wszystkie ceny zawierają materiały.</p>
+<div style="background:#fafcfb;border:1px solid #9fc6cb;border-radius:12px;padding:6px 18px 16px">
+<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">${roomsHtml}</table>
+<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px;margin-top:12px">${sums}</table>
+</div>
+<table role="presentation" style="border-collapse:collapse;font-size:15px;margin:18px 0 0">${facts}</table>
+${q.uwagi ? `<p style="font-size:15px;line-height:1.6;margin:16px 0 0;white-space:pre-line"><strong>Uwagi:</strong> ${esc(q.uwagi)}</p>` : ''}
+<p style="font-size:13px;color:#405e69;line-height:1.55;margin:16px 0 0">Ilości podane na podstawie pomiaru. Rozliczenie końcowe według faktycznie wykonanych metrów, w podanych stawkach. Prace dodatkowe, nieujęte w ofercie, wyceniamy przed ich wykonaniem.</p>
+<div style="margin:24px 0;padding:18px;background:#0b3542;border-radius:12px;color:#e5f3f3">
+<p style="margin:0 0 6px;font-size:15px;color:#a7d6da">Aby przyjąć ofertę i zarezerwować termin, odpowiedz na tego maila lub zadzwoń:</p>
+<p style="margin:0;font-size:24px"><a href="tel:+48726747602" style="color:#e5f3f3;text-decoration:none">${PHONE}</a></p>
+</div>
+<p style="font-size:14px;line-height:1.6;margin:0">Zobacz <a href="${REVIEWS}" style="color:#0b3542">opinie naszych klientów w Google (5,0 ★)</a> i <a href="${SITE}/" style="color:#0b3542">malowaniebielsko.pl</a>.</p>
+</div></body></html>`;
+  const text = [`Dzień dobry${q.klient.imie ? ', ' + q.klient.imie.split(' ')[0] : ''}!`, '', `Oferta nr ${nr} z dnia ${date} — Malowanie Bielsko. Ceny zawierają materiały.`, '',
+    ...q.rooms.flatMap(r => [r.name.toUpperCase(), ...r.lines.map(l => `- ${l.name}: ${qtyFmt(l.qty)} ${l.unit} × ${qtyFmt(l.rate)} zł = ${zlote(l.sum)}`), '']),
+    ...(q.korekta ? [`Suma pozycji: ${zlote(q.base)}`, `${q.korekta < 0 ? 'Rabat' : 'Dopłata'} ${Math.abs(q.korekta)}%`] : []),
+    ...(q.minimum ? [`Minimalna wartość zlecenia: ${zlote(MINIMUM)}`] : []),
+    `Razem netto: ${zlote(q.netto)}`, ...(q.vat ? [`VAT ${q.vat}%: ${zlote(q.vatKwota)}`, `Razem brutto: ${zlote(q.brutto)}`] : []), '',
+    ...(q.klient.adres ? [`Miejsce prac: ${q.klient.adres}`] : []), ...(q.termin ? [`Termin rozpoczęcia: ${q.termin}`] : []), ...(q.czas ? [`Czas prac: ${q.czas}`] : []), `Oferta ważna ${q.waznosc} dni.`,
+    ...(q.uwagi ? ['', 'Uwagi: ' + q.uwagi] : []), '',
+    'Aby przyjąć ofertę, odpowiedz na tego maila lub zadzwoń: ' + PHONE, SITE].join('\n');
+  return { html, text };
+}
+
+async function handleOffer(request, env) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'Metoda niedozwolona' }, 405);
+  if (!env.PANEL_HASLO) return json({ ok: false, error: 'Panel nie ma jeszcze ustawionego hasła (PANEL_HASLO w Cloudflare).' }, 503);
+  if (env.RATE) {
+    const { success } = await env.RATE.limit({ key: 'panel-' + (request.headers.get('cf-connecting-ip') || 'x') });
+    if (!success) return json({ ok: false, error: 'Za dużo prób. Odczekaj chwilę.' }, 429);
+  }
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false, error: 'Nieprawidłowe dane' }, 400); }
+  if (!(await sameSecret(body.key || '', env.PANEL_HASLO))) {
+    await new Promise(r => setTimeout(r, 800));
+    return json({ ok: false, error: 'Złe hasło.' }, 401);
+  }
+  if (body.mode === 'login') return json({ ok: true });
+  const q = parseOffer(body.offer);
+  if (!q) return json({ ok: false, error: 'Oferta nie ma żadnej pozycji z ilością.' }, 400);
+  const now = new Date();
+  const p = Object.fromEntries(new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now).map(x => [x.type, x.value]));
+  const nr = `${p.year}${p.month}${p.day}-${p.hour}${p.minute}`;
+  const date = `${p.day}.${p.month}.${p.year}`;
+  const { html, text } = offerEmail(q, nr, date);
+  if (body.mode === 'preview') return json({ ok: true, html, nr });
+  if (body.mode !== 'send') return json({ ok: false, error: 'Nieznana operacja' }, 400);
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'Wysyłka nie jest skonfigurowana.' }, 503);
+  if (!isEmail(q.klient.email)) return json({ ok: false, error: 'Wpisz poprawny e-mail klienta.' }, 400);
+  const total = q.vat ? `${zlote(q.brutto)} brutto` : `${zlote(q.netto)} netto`;
+  try {
+    await send(env, { from: env.FROM, to: [q.klient.email], bcc: [env.OWNER], reply_to: env.OWNER, subject: `Oferta nr ${nr}: ${total} — Malowanie Bielsko`, html, text });
+  } catch (e) {
+    console.error('Oferta nieudana', e);
+    return json({ ok: false, error: 'Nie udało się wysłać maila. Spróbuj ponownie.' }, 502);
+  }
+  return json({ ok: true, nr, total });
+}
+
 // Safari/iOS odtwarza <video> tylko, gdy serwer obsługuje Range (odpowiedź 206).
 async function serveVideo(request, env) {
   const plain = new Request(request.url, { method: 'GET' });
@@ -118,6 +241,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/assets/video/') && env.ASSETS && (request.method === 'GET' || request.method === 'HEAD')) return serveVideo(request, env);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : json({ ok: false }, 404);
+    if (url.pathname === '/api/oferta') return handleOffer(request, env);
     if (url.pathname !== '/api/wycena') return json({ ok: false, error: 'Nie znaleziono' }, 404);
     if (!env.RESEND_API_KEY) return json({ ok: false, error: 'Wysyłka nie jest jeszcze skonfigurowana.' }, 503);
     if (request.method !== 'POST') return json({ ok: false, error: 'Metoda niedozwolona' }, 405);

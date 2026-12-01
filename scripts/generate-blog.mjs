@@ -118,5 +118,5 @@ const locations=JSON.parse(await readFile(resolve(root,'content/locations.json')
 const urls=['/','/cennik/','/blog/','/obszar-dzialania/',...locations.map(l=>'/obszar-dzialania/'+l.slug+'/'),'/polityka-prywatnosci/',...services.map(s=>'/uslugi/'+s.slug+'/'),...posts.map(p=>'/blog/'+p.slug+'/')];
 const modificationDates=new Map(posts.map(post=>['/blog/'+post.slug+'/',post.modified??post.date]));
 await writeFile(resolve(root,'dist/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${origin}${url}</loc>${modificationDates.has(url)?`<lastmod>${modificationDates.get(url)}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`,'utf8');
-await writeFile(resolve(root,'dist/robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,'utf8');
+await writeFile(resolve(root,'dist/robots.txt'),`User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${origin}/sitemap.xml\n`,'utf8');
 console.log(`Wygenerowano blog, ${posts.length} artykułów w ${groups.length} tematach i mapę ${urls.length} adresów.`);
