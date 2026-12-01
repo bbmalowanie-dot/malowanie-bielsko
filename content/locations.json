@@ -52,7 +52,8 @@
         "jasienica",
         "wilkowice",
         "bielsko"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "kozy",
@@ -79,7 +80,8 @@
         "porabka",
         "wilamowice",
         "bielsko"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "wilkowice",
@@ -109,7 +111,8 @@
         "buczkowice",
         "szczyrk",
         "jaworze"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "jasienica",
@@ -150,7 +153,8 @@
         "jaworze",
         "czechowice-dziedzice",
         "bielsko"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "czechowice-dziedzice",
@@ -202,7 +206,8 @@
         "bestwina",
         "jasienica",
         "bielsko"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "bestwina",
@@ -233,7 +238,8 @@
         "czechowice-dziedzice",
         "kozy",
         "wilamowice"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "buczkowice",
@@ -264,7 +270,8 @@
         "szczyrk",
         "wilkowice",
         "jaworze"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "szczyrk",
@@ -294,7 +301,8 @@
         "buczkowice",
         "wilkowice",
         "bielsko"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "porabka",
@@ -325,7 +333,8 @@
         "kozy",
         "wilamowice",
         "bielsko"
-      ]
+      ],
+      "ring": 1
     },
     {
       "slug": "wilamowice",
@@ -357,54 +366,488 @@
         "kozy",
         "bestwina",
         "porabka"
-      ]
+      ],
+      "ring": 1
+    },
+    {
+      "slug": "skoczow",
+      "name": "Skoczów",
+      "loc": "w Skoczowie",
+      "villages": [
+        "Skoczów",
+        "Ochaby",
+        "Pogórze",
+        "Kiczyce",
+        "Międzyświeć",
+        "Harbutowice",
+        "Wilamowice",
+        "Pierściec",
+        "Kowale",
+        "Bładnice",
+        "Simoradz",
+        "Wiślica"
+      ],
+      "lead": "W Skoczowie i okolicznych wsiach mamy wiele zleceń — malujemy mieszkania w kamienicach i blokach, domy jednorodzinne w Ochabach, Pogórzu czy Kiczycach i robimy gładzie od stanu deweloperskiego po remont.",
+      "context": "Skoczów to z jednej strony stare kamienice w okolicy rynku, z wysokimi sufitami i ścianami, które po latach wymagają szpachlowania, a z drugiej — nowe domy na obrzeżach i w okolicznych sołectwach. W kamienicach najczęściej naprawiamy pęknięcia i robimy gładź na całości, w nowych domach — gładzie na tynku gipsowym i malowanie na gotowo przed wprowadzeniem.",
+      "jobs": [
+        "Gładzie i malowanie w kamienicach z wysokimi sufitami",
+        "Wykończenie nowych domów w Ochabach, Pogórzu i Kiczycach",
+        "Malowanie mieszkań w blokach, także zamieszkanych",
+        "Sufity podwieszane i zabudowy G-K"
+      ],
+      "faq": [
+        [
+          "Czy malujecie wysokie pomieszczenia w kamienicach?",
+          "Tak. Przy sufitach powyżej 3 m pracujemy z rusztowań, a pęknięcia na starych tynkach najpierw zbroimy i szpachlujemy, żeby nie wróciły po malowaniu."
+        ]
+      ],
+      "near": [
+        "chybie",
+        "brenna",
+        "ustron"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "pszczyna",
+      "name": "Pszczyna",
+      "loc": "w Pszczynie",
+      "villages": [
+        "Pszczyna",
+        "Łąka",
+        "Ćwiklice",
+        "Studzionka",
+        "Jankowice",
+        "Czarków",
+        "Brzeźce",
+        "Rudołtowice",
+        "Poręba",
+        "Wisła Wielka",
+        "Wisła Mała",
+        "Piasek"
+      ],
+      "lead": "W Pszczynie i okolicznych wsiach regularnie malujemy mieszkania i domy oraz robimy gładzie — mamy stąd sporo klientów, zarówno z osiedli w mieście, jak i z nowych domów w Łące, Studzionce czy Jankowicach.",
+      "context": "W mieszkaniach na pszczyńskich osiedlach najczęściej odświeżamy ściany po latach: zdzieramy stare powłoki, naprawiamy pęknięcia i robimy gładź tam, gdzie ściany są krzywe. W kamienicach w centrum dochodzą wysokie sufity i stare tynki wapienne, które trzeba odpowiednio zagruntować. W nowych domach w gminie robimy gładzie i malowanie na gotowo.",
+      "jobs": [
+        "Malowanie i gładzie w mieszkaniach na osiedlach",
+        "Remont ścian w kamienicach w centrum",
+        "Wykończenie nowych domów w Łące, Studzionce i Jankowicach",
+        "Malowanie klatek schodowych i części wspólnych"
+      ],
+      "faq": [
+        [
+          "Czy pomalujecie klatkę schodową we wspólnocie w Pszczynie?",
+          "Tak. Malujemy klatki i części wspólne w blokach i kamienicach — z zabezpieczeniem schodów i poręczy. Wycenę przygotujemy dla zarządcy lub wspólnoty na piśmie."
+        ]
+      ],
+      "near": [
+        "goczalkowice-zdroj",
+        "czechowice-dziedzice",
+        "strumien"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "goczalkowice-zdroj",
+      "name": "Goczałkowice-Zdrój",
+      "loc": "w Goczałkowicach-Zdroju",
+      "villages": [
+        "Goczałkowice-Zdrój"
+      ],
+      "lead": "W Goczałkowicach-Zdroju malujemy domy i mieszkania oraz robimy gładzie — mamy tu wielu klientów, szczególnie z nowych domów jednorodzinnych, których w gminie ciągle przybywa.",
+      "context": "Goczałkowice to uzdrowisko z dużą liczbą domów jednorodzinnych — od starszych, które odświeża się po latach, po nowe budynki wykańczane od stanu deweloperskiego. W nowych domach najczęściej robimy gładzie na tynku gipsowym i płytach G-K na poddaszu, a potem malowanie natryskowe na gotowo. W starszych domach usuwamy łuszczące się farby i wyrównujemy ściany przed zmianą kolorów.",
+      "jobs": [
+        "Wykończenie nowych domów: gładzie i malowanie natryskowe",
+        "Gładzie na płytach G-K na poddaszach",
+        "Odświeżenie starszych domów i zmiana kolorów",
+        "Sufity podwieszane z oświetleniem LED"
+      ],
+      "faq": [
+        [
+          "Czy robicie gładzie na poddaszu z płyt G-K?",
+          "Tak. Najpierw zbroimy połączenia płyt taśmą, szpachlujemy spoiny, a potem robimy gładź na całości w standardzie Q3 lub Q4 — wtedy połączeń nie widać nawet w świetle z okien dachowych."
+        ]
+      ],
+      "near": [
+        "pszczyna",
+        "czechowice-dziedzice",
+        "strumien"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "chybie",
+      "name": "Gmina Chybie",
+      "loc": "w gminie Chybie",
+      "short": "Chybie",
+      "villages": [
+        "Chybie",
+        "Mnich",
+        "Zaborze",
+        "Frelichów",
+        "Zarzecze"
+      ],
+      "lead": "W Chybiu, Mnichu, Zaborzu, Frelichowie i Zarzeczu mamy wiele zleceń — malujemy domy i mieszkania oraz robimy gładzie, zarówno w nowych domach, jak i w tych, które wymagają odświeżenia.",
+      "context": "Gmina Chybie to głównie domy jednorodzinne, często z dużymi poddaszami i garażami. W nowych domach robimy gładzie i malowanie na gotowo, w starszych — naprawę pęknięć, zdzieranie starych powłok i malowanie w nowych kolorach. W budynkach blisko stawów i rzeki zwracamy uwagę na wilgoć i dobieramy do niej grunt i farbę.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach",
+        "Malowanie poddaszy, garaży i pomieszczeń gospodarczych",
+        "Naprawa pęknięć i odświeżenie starszych domów",
+        "Zabudowy i sufity G-K"
+      ],
+      "faq": [
+        [
+          "Czy pomalujecie też garaż albo kotłownię?",
+          "Tak. W garażach i pomieszczeniach technicznych stosujemy farby odporne na zabrudzenia i wilgoć, a ściany wcześniej gruntujemy i naprawiamy ubytki."
+        ]
+      ],
+      "near": [
+        "strumien",
+        "skoczow",
+        "jasienica"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "strumien",
+      "name": "Gmina Strumień",
+      "loc": "w gminie Strumień",
+      "short": "Strumień",
+      "villages": [
+        "Strumień",
+        "Bąków",
+        "Pruchna",
+        "Zbytków",
+        "Drogomyśl",
+        "Zabłocie"
+      ],
+      "lead": "W Strumieniu, Bąkowie, Pruchnej, Zbytkowie, Drogomyślu i Zabłociu regularnie malujemy domy i mieszkania oraz robimy gładzie — mamy z tej okolicy sporo stałych klientów.",
+      "context": "W gminie Strumień przeważają domy jednorodzinne, a w samym Strumieniu są też starsze kamieniczki w centrum. W nowych domach robimy gładzie i malowanie przed wprowadzeniem, w starszych — remont ścian krok po kroku: usunięcie starych powłok, naprawę tynku, gładź i malowanie. Pracujemy czysto, z zabezpieczeniem podłóg i mebli.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach",
+        "Remont ścian w starszych domach i kamieniczkach",
+        "Malowanie zamieszkanych domów pokój po pokoju",
+        "Sufity podwieszane i ścianki działowe G-K"
+      ],
+      "faq": [
+        [
+          "Czy da się pomalować dom, w którym mieszkamy?",
+          "Tak. Pracujemy pokój po pokoju, przesuwamy i okrywamy meble, zabezpieczamy podłogi i codziennie po sobie sprzątamy."
+        ]
+      ],
+      "near": [
+        "chybie",
+        "pszczyna",
+        "goczalkowice-zdroj"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "brenna",
+      "name": "Brenna",
+      "loc": "w Brennej",
+      "villages": [
+        "Brenna",
+        "Górki Wielkie",
+        "Górki Małe"
+      ],
+      "lead": "W Brennej i Górkach mamy wiele zleceń — malujemy domy, pensjonaty i domki wypoczynkowe, robimy gładzie i odnawiamy drewno, którego w tutejszych domach jest sporo.",
+      "context": "Brenna to domy jednorodzinne, pensjonaty i domki letniskowe w dolinach Beskidu Śląskiego. W obiektach na wynajem liczy się szybki termin i farba odporna na szorowanie, a w domach z drewnianymi elementami — odnowienie boazerii, schodów i balustrad razem z malowaniem ścian. W Górkach Wielkich i Małych coraz więcej jest nowych domów, w których robimy gładzie i malowanie od stanu deweloperskiego.",
+      "jobs": [
+        "Odświeżenie pensjonatów i domków na wynajem",
+        "Renowacja drewnianych boazerii, schodów i balustrad",
+        "Gładzie i malowanie w nowych domach w Górkach",
+        "Malowanie poddaszy i skosów"
+      ],
+      "faq": [
+        [
+          "Czy pomalujecie boazerię na jasny kolor?",
+          "Tak. Boazerię myjemy, matowimy i gruntujemy specjalnym podkładem, a potem malujemy farbą do drewna. Ciemne drewno da się w ten sposób rozjaśnić bez demontażu."
+        ]
+      ],
+      "near": [
+        "ustron",
+        "skoczow",
+        "jaworze"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "ustron",
+      "name": "Ustroń",
+      "loc": "w Ustroniu",
+      "villages": [
+        "Ustroń",
+        "Hermanice",
+        "Nierodzim",
+        "Polana",
+        "Jaszowiec",
+        "Lipowiec"
+      ],
+      "lead": "W Ustroniu malujemy domy, mieszkania, apartamenty i obiekty wypoczynkowe oraz robimy gładzie — mamy tu wielu klientów, od prywatnych domów w Hermanicach i Nierodzimiu po pensjonaty w Polanie i Jaszowcu.",
+      "context": "Ustroń to uzdrowisko z dużą liczbą pensjonatów, apartamentów na wynajem i domów jednorodzinnych. W obiektach turystycznych pracujemy etapami, tak żeby część pokoi mogła przyjmować gości, i stosujemy farby odporne na szorowanie. W domach prywatnych robimy gładzie, malowanie na gotowo i odnowienie drewnianych elementów.",
+      "jobs": [
+        "Malowanie pokoi i korytarzy w pensjonatach i apartamentach",
+        "Gładzie i malowanie w domach jednorodzinnych",
+        "Wykończenie nowych apartamentów od stanu deweloperskiego",
+        "Renowacja drewnianych drzwi, schodów i boazerii"
+      ],
+      "faq": [
+        [
+          "Czy pracujecie w obiekcie, który przyjmuje gości?",
+          "Tak. Ustalamy harmonogram pokój po pokoju i godziny prac, a każde pomieszczenie oddajemy posprzątane i gotowe do wynajęcia."
+        ]
+      ],
+      "near": [
+        "brenna",
+        "skoczow",
+        "cieszyn"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "cieszyn",
+      "name": "Cieszyn",
+      "loc": "w Cieszynie",
+      "villages": [
+        "Cieszyn",
+        "Bobrek",
+        "Mnisztwo",
+        "Krasna",
+        "Pastwiska",
+        "Marklowice",
+        "Boguszowice"
+      ],
+      "lead": "W Cieszynie mamy wiele zleceń — malujemy mieszkania w kamienicach na starówce i w blokach, domy w Krasnej, Mnisztwie i Marklowicach i robimy gładzie od remontu po stan deweloperski.",
+      "context": "Kamienice w Cieszynie to wysokie sufity, stare tynki wapienne i często sztukaterie, które trzeba ostrożnie oczyścić i odmalować. Tam zaczynamy od oceny podłoża — na starych tynkach nie każda farba się trzyma, więc dobieramy grunt i farbę paroprzepuszczalną. W blokach i nowych domach robimy gładzie i malowanie na gotowo, także w zamieszkanych mieszkaniach.",
+      "jobs": [
+        "Malowanie i gładzie w kamienicach z wysokimi sufitami",
+        "Odnowienie sztukaterii i ścian na starych tynkach",
+        "Malowanie mieszkań w blokach, także zamieszkanych",
+        "Wykończenie nowych domów w Krasnej i Mnisztwie"
+      ],
+      "faq": [
+        [
+          "Jaką farbę stosujecie na starych tynkach w kamienicy?",
+          "Najczęściej paroprzepuszczalną — mineralną lub silikatową — na odpowiednim gruncie. Zwykła farba akrylowa na starym tynku wapiennym potrafi się łuszczyć. Dobieramy ją po obejrzeniu ścian."
+        ]
+      ],
+      "near": [
+        "ustron",
+        "skoczow",
+        "brenna"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "kety",
+      "name": "Kęty",
+      "loc": "w Kętach",
+      "villages": [
+        "Kęty",
+        "Bulowice",
+        "Malec",
+        "Nowa Wieś",
+        "Witkowice",
+        "Łęki",
+        "Bielany",
+        "Kęty Podlesie"
+      ],
+      "lead": "W Kętach i okolicznych wsiach regularnie malujemy mieszkania i domy oraz robimy gładzie — mamy stąd wielu klientów, z osiedli w mieście i z nowych domów w Bulowicach, Nowej Wsi czy Witkowicach.",
+      "context": "W mieszkaniach na kęckich osiedlach najczęściej robimy gładzie na krzywych ścianach, naprawiamy popękane sufity i malujemy na gotowo — także w zamieszkanych mieszkaniach, pokój po pokoju. W domach w okolicznych sołectwach wykańczamy wnętrza od stanu deweloperskiego albo odświeżamy je po latach.",
+      "jobs": [
+        "Gładzie i malowanie mieszkań w blokach",
+        "Naprawa popękanych sufitów i ścian",
+        "Wykończenie nowych domów w Bulowicach i Nowej Wsi",
+        "Malowanie natryskowe dużych, pustych wnętrz"
+      ],
+      "faq": [
+        [
+          "Ile trwają gładzie w mieszkaniu w bloku?",
+          "Zależy od metrażu i stanu ścian — gładź nakładamy warstwami i każda musi wyschnąć przed szlifowaniem. Dokładny harmonogram podajemy przy wycenie i trzymamy się go."
+        ]
+      ],
+      "near": [
+        "andrychow",
+        "porabka",
+        "wilamowice"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "andrychow",
+      "name": "Andrychów",
+      "loc": "w Andrychowie",
+      "villages": [
+        "Andrychów",
+        "Inwałd",
+        "Rzyki",
+        "Sułkowice",
+        "Roczyny",
+        "Targanice",
+        "Zagórnik",
+        "Brzezinka"
+      ],
+      "lead": "W Andrychowie i okolicy mamy wiele zleceń — malujemy mieszkania na osiedlach, domy w Inwałdzie, Sułkowicach, Roczynach i Rzykach oraz robimy gładzie w nowych i remontowanych wnętrzach.",
+      "context": "Andrychów to duże osiedla bloków i sporo domów jednorodzinnych w okolicznych wsiach pod Beskidem Małym. W mieszkaniach zwykle zdzieramy stare powłoki, wyrównujemy ściany gładzią i malujemy na gotowo. W domach w Rzykach i Targanicach często dochodzi odnowienie drewnianych elementów i malowanie poddaszy ze skosami.",
+      "jobs": [
+        "Gładzie i malowanie mieszkań na osiedlach",
+        "Wykończenie nowych domów od stanu deweloperskiego",
+        "Malowanie poddaszy ze skosami",
+        "Renowacja drewnianych balustrad i drzwi"
+      ],
+      "faq": [
+        [
+          "Czy zrobicie całe mieszkanie: gładzie, sufit i malowanie?",
+          "Tak. Często łączymy prace — sufit podwieszany lub naprawa starego, gładzie na ścianach i malowanie na gotowo — w jednym zleceniu i jednym terminie."
+        ]
+      ],
+      "near": [
+        "kety",
+        "porabka",
+        "wilamowice"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "zywiec",
+      "name": "Żywiec",
+      "loc": "w Żywcu",
+      "villages": [
+        "Żywiec",
+        "Zabłocie",
+        "Sporysz",
+        "Moszczanica",
+        "Oczków",
+        "Kocurów",
+        "Podlesie"
+      ],
+      "lead": "W Żywcu mamy wielu klientów — malujemy mieszkania w blokach na Zabłociu i Sporyszu, kamienice w centrum i domy w Moszczanicy czy Oczkowie, a do tego robimy gładzie w nowych i remontowanych wnętrzach.",
+      "context": "W żywieckich blokach najczęściej trafiamy na popękane sufity i nierówne ściany po wielu warstwach farby — wtedy gładź na całości daje najlepszy efekt. W kamienicach w centrum dochodzą wysokie sufity i stare tynki. W domach jednorodzinnych na obrzeżach miasta wykańczamy wnętrza od stanu deweloperskiego i odświeżamy je po latach.",
+      "jobs": [
+        "Gładzie i malowanie mieszkań na Zabłociu i Sporyszu",
+        "Remont ścian w kamienicach w centrum",
+        "Wykończenie nowych domów w Moszczanicy i Oczkowie",
+        "Sufity podwieszane i zabudowy G-K"
+      ],
+      "faq": [
+        [
+          "Czy robicie gładź na ścianach malowanych wiele razy?",
+          "Tak. Najpierw usuwamy odspojone warstwy i gruntujemy ścianę, a potem nakładamy gładź. Na starych, wielokrotnie malowanych ścianach to najczęstszy sposób na równą powierzchnię."
+        ]
+      ],
+      "near": [
+        "lodygowice",
+        "lipowa",
+        "buczkowice"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "lodygowice",
+      "name": "Gmina Łodygowice",
+      "loc": "w gminie Łodygowice",
+      "short": "Łodygowice",
+      "villages": [
+        "Łodygowice",
+        "Pietrzykowice",
+        "Zarzecze",
+        "Bierna"
+      ],
+      "lead": "W Łodygowicach, Pietrzykowicach, Zarzeczu i Biernej regularnie malujemy domy i mieszkania oraz robimy gładzie — mamy stąd wielu klientów, głównie z domów jednorodzinnych.",
+      "context": "Gmina Łodygowice leży między Bielskiem a Żywcem i przybywa w niej nowych domów, szczególnie w Pietrzykowicach i Zarzeczu. Tam najczęściej robimy gładzie i malowanie przed wprowadzeniem. W starszych domach odświeżamy wnętrza, naprawiamy pęknięcia i odnawiamy drewniane elementy.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach",
+        "Odświeżenie starszych domów i zmiana kolorów",
+        "Malowanie poddaszy i klatek schodowych",
+        "Renowacja drewnianych schodów i balustrad"
+      ],
+      "faq": [
+        [
+          "Czy pomalujecie dom przed wprowadzeniem w krótkim terminie?",
+          "Tak. W pustym domu malujemy natryskowo, co znacznie skraca czas prac. Termin ustalamy przy wycenie, tak żeby zgrał się z montażem podłóg i kuchni."
+        ]
+      ],
+      "near": [
+        "zywiec",
+        "lipowa",
+        "buczkowice"
+      ],
+      "ring": 2
+    },
+    {
+      "slug": "lipowa",
+      "name": "Gmina Lipowa",
+      "loc": "w gminie Lipowa",
+      "short": "Lipowa",
+      "villages": [
+        "Lipowa",
+        "Słotwina",
+        "Leśna",
+        "Twardorzeczka",
+        "Ostre",
+        "Sienna"
+      ],
+      "lead": "W Lipowej, Słotwinie, Leśnej, Twardorzeczce, Ostrem i Siennej mamy wiele zleceń — malujemy domy i mieszkania, robimy gładzie i odświeżamy domy letniskowe pod Skrzycznem.",
+      "context": "Gmina Lipowa to domy jednorodzinne i coraz więcej domów na wynajem w dolinach pod Skrzycznem. W nowych domach robimy gładzie i malowanie na gotowo, w starszych — naprawę ścian, malowanie i odnowienie drewna. W budynkach na stokach zwracamy uwagę na wilgoć i dobieramy do niej odpowiedni grunt i farbę.",
+      "jobs": [
+        "Gładzie i malowanie w nowych domach",
+        "Odświeżenie domów letniskowych i na wynajem",
+        "Renowacja drewnianych boazerii i balustrad",
+        "Malowanie poddaszy ze skosami"
+      ],
+      "faq": [
+        [
+          "Czy robicie też małe zlecenia, np. jeden pokój?",
+          "Tak, choć przy bardzo małych pracach obowiązuje minimalna kwota zlecenia. Najlepiej połączyć kilka pomieszczeń w jednym terminie — wychodzi wtedy taniej za metr."
+        ]
+      ],
+      "near": [
+        "zywiec",
+        "lodygowice",
+        "buczkowice"
+      ],
+      "ring": 2
     }
   ],
   "further": [
     {
       "dir": "Na zachód, w stronę Cieszyna",
       "places": [
-        "Skoczów",
-        "Chybie",
-        "Strumień",
-        "Brenna",
-        "Ustroń",
         "Goleszów",
-        "Cieszyn",
         "Hażlach",
-        "Dębowiec"
+        "Dębowiec",
+        "Wisła",
+        "Istebna"
       ]
     },
     {
       "dir": "Na północ, w stronę Pszczyny",
       "places": [
-        "Goczałkowice-Zdrój",
-        "Pszczyna",
         "Miedźna",
-        "Pawłowice"
+        "Pawłowice",
+        "Suszec",
+        "Kobiór"
       ]
     },
     {
-      "dir": "Na wschód, w stronę Kęt i Oświęcimia",
+      "dir": "Na wschód, w stronę Oświęcimia",
       "places": [
-        "Kęty",
-        "Andrychów",
         "Brzeszcze",
         "Oświęcim",
         "Czernichów",
-        "Międzybrodzie Bialskie"
+        "Międzybrodzie Bialskie",
+        "Wadowice"
       ]
     },
     {
       "dir": "Na południe, w stronę Żywca",
       "places": [
-        "Łodygowice",
-        "Lipowa",
-        "Żywiec",
         "Gilowice",
         "Świnna",
         "Radziechowy-Wieprz",
-        "Węgierska Górka"
+        "Węgierska Górka",
+        "Milówka"
       ]
     }
   ]

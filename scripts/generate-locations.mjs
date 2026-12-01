@@ -181,7 +181,7 @@ for (const page of pages) {
     </section>
     <nav class="other-services" aria-labelledby="otherLocTitle">
       <h2 id="otherLocTitle">Inne miejscowości w okolicy</h2>
-      <div>${pages.filter(o => o.slug !== page.slug).map(o => `<a href="../${o.slug}/">${esc(short(o))}</a>`).join('')}</div>
+      <div>${pages.filter(o => o.slug !== page.slug && o.ring === page.ring).map(o => `<a href="../${o.slug}/">${esc(short(o))}</a>`).join('')}</div>
       <a class="return-services text-link" href="../">Cały obszar działania</a>
     </nav>`;
   const dir = resolve(root, 'dist/obszar-dzialania', page.slug);
@@ -193,7 +193,8 @@ for (const page of pages) {
 {
   const p = '../';
   const path = '/obszar-dzialania/';
-  const allPlaces = ['Bielsko-Biała', ...pages.flatMap(pg => pg.villages), ...further.flatMap(f => f.places)];
+  const card = pg => `        <li><a href="${pg.slug}/"><strong>${esc(short(pg))}</strong><span>${esc(pg.villages.length > 1 ? pg.villages.slice(0, 4).join(', ') + (pg.villages.length > 4 ? '…' : '') : 'cała miejscowość')}</span></a></li>`;
+  const allPlaces =['Bielsko-Biała', ...pages.flatMap(pg => pg.villages), ...further.flatMap(f => f.places)];
   const schema = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Service', name: 'Malowanie i gładzie — Bielsko-Biała i okolice', serviceType: 'Malowanie i gładzie', url: origin + path,
       provider: { '@id': `${origin}/#firma` }, areaServed: allPlaces.map(name => ({ '@type': 'Place', name })) },
@@ -210,12 +211,18 @@ for (const page of pages) {
       <h2 id="nearTitle">Najbliższe miejscowości</h2>
       <ul class="loc-cards">
         <li><a href="${p}index.html"><strong>Bielsko-Biała</strong><span>wszystkie dzielnice i osiedla</span></a></li>
-${pages.map(pg => `        <li><a href="${pg.slug}/"><strong>${esc(short(pg))}</strong><span>${esc(pg.villages.length > 1 ? pg.villages.slice(0, 4).join(', ') + (pg.villages.length > 4 ? '…' : '') : 'cała miejscowość')}</span></a></li>`).join('\n')}
+${pages.filter(pg => pg.ring === 1).map(card).join('\n')}
+      </ul>
+    </section>
+    <section class="svc-block loc-hub" aria-labelledby="regionsTitle">
+      <h2 id="regionsTitle">Dalsze rejony: Śląsk Cieszyński, Pszczyna, Żywiec, Kęty</h2>
+      <ul class="loc-cards">
+${pages.filter(pg => pg.ring === 2).map(card).join('\n')}
       </ul>
     </section>
     <section class="svc-block loc-hub" aria-labelledby="furtherTitle">
       <h2 id="furtherTitle">Dojeżdżamy też dalej</h2>
-      <p class="loc-context">Przy większych zleceniach — całym domu, mieszkaniu, biurze czy hali — przyjeżdżamy również do tych miejscowości:</p>
+      <p class="loc-context">Malujemy i robimy gładzie także w tych miejscowościach:</p>
       <div class="loc-further">${further.map(f => `<div><h3>${esc(f.dir)}</h3><p>${esc(f.places.join(', '))}</p></div>`).join('')}</div>
       <p class="loc-context">Nie widzisz swojej miejscowości? Zadzwoń — jeśli to w zasięgu, chętnie przyjedziemy.</p>
     </section>
