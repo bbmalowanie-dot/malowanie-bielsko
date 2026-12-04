@@ -3,12 +3,21 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const origin = 'https://malowanie-bielsko.sleekcroissant3.chatgpt.site';
+const origin = 'https://malowaniebielsko.pl';
 const posts = JSON.parse(await readFile(resolve(root, 'content/posts.json'), 'utf8'));
 const services = JSON.parse(await readFile(resolve(root, 'content/services.json'), 'utf8'));
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 let home = await readFile(resolve(root, 'dist/index.html'), 'utf8');
-const organization = {'@type':'Organization',name:'Malowanie Bielsko',url:origin+'/',email:'bb.malowanie@gmail.com',telephone:'+48726747602',logo:{'@type':'ImageObject',url:origin+'/assets/logo-transparent.png'}};
+const organization = {
+  '@type':'HousePainter','@id':origin+'/#firma',name:'Malowanie Bielsko',url:origin+'/',
+  description:'Malowanie wnętrz, gładzie i szpachlowanie Q1–Q4, zabudowy G-K oraz prace wykończeniowe w Bielsku-Białej i okolicach.',
+  email:'kontakt@malowaniebielsko.pl',telephone:'+48726747602',
+  logo:{'@type':'ImageObject',url:origin+'/assets/logo-transparent.png'},image:origin+'/assets/logo-transparent.png',
+  address:{'@type':'PostalAddress',addressLocality:'Bielsko-Biała',addressRegion:'śląskie',addressCountry:'PL'},
+  areaServed:[{'@type':'City',name:'Bielsko-Biała'},{'@type':'AdministrativeArea',name:'powiat bielski'}],
+  knowsAbout:['malowanie ścian i sufitów','malowanie natryskowe','gładzie gipsowe','szpachlowanie Q1–Q4','zabudowy G-K','sufity podwieszane'],
+  sameAs:['https://www.instagram.com/malowanie_bielsko/','https://www.facebook.com/profile.php?id=61594850486109']
+};
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;
 const dateLabel = date => new Intl.DateTimeFormat('pl-PL',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Warsaw'}).format(new Date(date+'T12:00:00Z'));
 const topics = [
@@ -31,18 +40,22 @@ for(const post of posts) {
 function wordCount(post) { return [post.lead,...post.sections.flatMap(s=>[s.heading,...(s.paragraphs??[]),...(s.items??[])]),...(post.faq??[]).flatMap(q=>[q.question,q.answer])].join(' ').trim().split(/\s+/).length; }
 function minutes(post) { return Math.max(1,Math.ceil(wordCount(post)/180)); }
 function cards(prefix, selection=posts) {
-  return `<div class="blog-cards">${selection.map(post=>`<a class="blog-card" href="${prefix}${post.slug}/"><span class="blog-card-category">${esc(post.category)}</span><h3>${esc(post.title)}</h3><p>${esc(post.description)}</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>${minutes(post)} min czytania</span></span></a>`).join('\n')}</div>`;
+  return `<div class="blog-cards" data-swipe>${selection.map(post=>`<a class="blog-card" href="${prefix}${post.slug}/"><span class="blog-card-category">${esc(post.category)}</span><h3>${esc(post.title)}</h3><p>${esc(post.description)}</p><span class="blog-card-bottom"><span>Czytaj poradnik</span><span>${minutes(post)} min czytania</span></span></a>`).join('\n')}</div>`;
 }
 function relatedPosts(post) {
   const candidates=[...(post.related??[]).map(slug=>postBySlug.get(slug)),...posts.filter(p=>topicOf(p)===topicOf(post)),...posts];
   return [...new Map(candidates.filter(p=>p.slug!==post.slug).map(p=>[p.slug,p])).values()].slice(0,3);
 }
+// [tekst](/sciezka/) w treści → link wewnętrzny (tylko ścieżki zaczynające się od /)
+const inline = text => esc(text).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const plain = text => String(text).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '$1');
 function renderSection(section) {
   const sources=section.sources??(section.source?[section.source]:[]);
-  return `<section id="${esc(section.id)}"><h2>${esc(section.heading)}</h2>${(section.paragraphs??[]).map(p=>`<p>${esc(p)}</p>`).join('')}${section.items?`<ul>${section.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${sources.map(source=>`<p class="article-source">Więcej informacji: <a href="${esc(source.url)}">${esc(source.label)}</a>.</p>`).join('')}</section>`;
+  const table=section.table?`<div class="article-table"><table><thead><tr>${section.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${section.table.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+  return `<section id="${esc(section.id)}"><h2>${esc(section.heading)}</h2>${(section.paragraphs??[]).map(p=>`<p>${inline(p)}</p>`).join('')}${table}${section.items?`<ul>${section.items.map(item=>`<li>${inline(item)}</li>`).join('')}</ul>`:''}${(section.after??[]).map(p=>`<p>${inline(p)}</p>`).join('')}${sources.map(source=>`<p class="article-source">Więcej informacji: <a href="${esc(source.url)}">${esc(source.label)}</a>.</p>`).join('')}</section>`;
 }
 function renderFaq(post) {
-  return post.faq?.length?`<section id="faq" class="article-faq"><h2>Najczęstsze pytania</h2>${post.faq.map(q=>`<div class="article-faq-item"><h3>${esc(q.question)}</h3><p>${esc(q.answer)}</p></div>`).join('')}</section>`:'';
+  return post.faq?.length?`<section id="faq" class="article-faq"><h2>Najczęstsze pytania</h2>${post.faq.map(q=>`<div class="article-faq-item"><h3>${esc(q.question)}</h3><p>${inline(q.answer)}</p></div>`).join('')}</section>`:'';
 }
 const featured=[...posts.filter(p=>p.featured),...posts.filter(p=>!p.featured)].slice(0,3);
 home = home.replace(/<!-- BLOG_CARDS_START -->[\s\S]*?<!-- BLOG_CARDS_END -->/,`<!-- BLOG_CARDS_START -->\n      ${cards('blog/',featured)}\n      <!-- BLOG_CARDS_END -->`);
@@ -54,15 +67,15 @@ await writeFile(resolve(root, 'dist/index.html'), home, 'utf8');
 
 function shell({title,description,path,prefix,body,schema}) {
   const header = home.match(/  <header[\s\S]*?<\/header>/)[0].replaceAll('href="#',`href="${prefix}index.html#`).replaceAll('src="assets/',`src="${prefix}assets/`);
-  const menu = home.match(/  <dialog class="menu-dialog"[\s\S]*?<\/dialog>/)[0].replaceAll('href="#',`href="${prefix}index.html#`).replaceAll('href="cennik/"',`href="${prefix}cennik/"`);
-  const footer = home.match(/  <footer[\s\S]*?<\/footer>/)[0].replaceAll('href="#',`href="${prefix}index.html#`).replaceAll('href="cennik/"',`href="${prefix}cennik/"`);
+  const menu = home.match(/  <dialog class="menu-dialog"[\s\S]*?<\/dialog>/)[0].replaceAll('href="#',`href="${prefix}index.html#`).replaceAll('src="assets/',`src="${prefix}assets/`).replaceAll('href="cennik/',`href="${prefix}cennik/`);
+  const footer = home.match(/  <footer class="site-footer"[\s\S]*?<\/footer>/)[0].replaceAll('href="#',`href="${prefix}index.html#`).replaceAll('href="cennik/',`href="${prefix}cennik/`);
   return `<!doctype html>
 <html lang="pl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e3f0ef"><meta name="color-scheme" content="light dark"><script src="${prefix}appearance.js?v=8"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e3f0ef"><meta name="color-scheme" content="light dark"><script src="${prefix}appearance.js?v=9"></script>
 <title>${esc(title)} — Malowanie Bielsko</title>
 <meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${origin}${path}">
 <meta property="og:title" content="${esc(title)} — Malowanie Bielsko"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${path==='/blog/'?'website':'article'}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/logo-transparent.png">
-<link rel="icon" type="image/png" href="${prefix}assets/logo-transparent.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css"><link rel="stylesheet" href="${prefix}appearance.css?v=8"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=8"><script src="${prefix}app.js?v=8" defer></script>
+<link rel="icon" type="image/png" href="${prefix}assets/logo-192.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css?v=3"><link rel="stylesheet" href="${prefix}appearance.css?v=9"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=24"><link rel="stylesheet" href="${prefix}typography.css?v=5"><script src="${prefix}app.js?v=9" defer></script>
 ${jsonLd(schema)}
 </head><body class="blog-page"><a href="#main" class="skip-link">Przejdź do treści</a>
 ${header}
@@ -72,7 +85,7 @@ ${menu}
 </body></html>`;
 }
 function articleContact(prefix) {
-  return `<aside class="article-contact"><p class="eyebrow">Twój pomysł. Nasza praca.</p><h2>Porozmawiajmy o Twoim wnętrzu.</h2><p>Możesz zadzwonić, napisać lub przesłać projekt do bezpłatnej wyceny.</p><div><a href="mailto:bb.malowanie@gmail.com?subject=Projekt%20do%20wyceny">Napisz: bb.malowanie@gmail.com</a><a href="tel:+48726747602">Zadzwoń: 726 747 602</a></div><a class="text-link" href="${prefix}index.html#kontakt">Zobacz wszystkie możliwości kontaktu</a></aside>`;
+  return `<aside class="article-contact"><p class="eyebrow">Twój pomysł. Nasza praca.</p><h2>Porozmawiajmy o Twoim wnętrzu.</h2><p>Możesz zadzwonić, napisać lub przesłać projekt do bezpłatnej wyceny.</p><div><a href="mailto:kontakt@malowaniebielsko.pl?subject=Projekt%20do%20wyceny">Napisz: kontakt@malowaniebielsko.pl</a><a href="tel:+48726747602">Zadzwoń: 726 747 602</a></div><a class="text-link" href="${prefix}index.html#kontakt">Zobacz wszystkie możliwości kontaktu</a></aside>`;
 }
 
 const groups=topics.map(topic=>({...topic,posts:posts.filter(post=>topicOf(post)===topic.id)})).filter(group=>group.posts.length);
@@ -101,8 +114,9 @@ for(const post of posts) {
  await writeFile(resolve(dir,'index.html'),shell({title:post.title,description:post.description,path,prefix:'../../',body,schema}),'utf8');
 }
 
-const urls=['/','/blog/',...services.map(s=>'/uslugi/'+s.slug+'/'),...posts.map(p=>'/blog/'+p.slug+'/')];
+const locations=JSON.parse(await readFile(resolve(root,'content/locations.json'),'utf8')).pages;
+const urls=['/','/cennik/','/blog/','/obszar-dzialania/',...locations.map(l=>'/obszar-dzialania/'+l.slug+'/'),'/polityka-prywatnosci/',...services.map(s=>'/uslugi/'+s.slug+'/'),...posts.map(p=>'/blog/'+p.slug+'/')];
 const modificationDates=new Map(posts.map(post=>['/blog/'+post.slug+'/',post.modified??post.date]));
 await writeFile(resolve(root,'dist/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${origin}${url}</loc>${modificationDates.has(url)?`<lastmod>${modificationDates.get(url)}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`,'utf8');
-await writeFile(resolve(root,'dist/robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,'utf8');
+await writeFile(resolve(root,'dist/robots.txt'),`User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${origin}/sitemap.xml\n`,'utf8');
 console.log(`Wygenerowano blog, ${posts.length} artykułów w ${groups.length} tematach i mapę ${urls.length} adresów.`);
