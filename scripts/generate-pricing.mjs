@@ -31,7 +31,21 @@ const rows = [
   ['Ścianki działowe i zabudowy G-K', r(R.zabudowyGK.stawka)],
   ['Tapetowanie (tapeta klienta)', r(R.tapetowanie.stawka)]
 ];
+const UPDATED = '2026-12-10', UPDATED_LABEL = 'grudzień 2026';
+const pln = v => (Math.round(v / 50) * 50).toLocaleString('pl-PL');
+const span = ([a, b], area) => `${pln(a * area)}–${pln(b * area)} zł`;
+// powierzchnia ścian + sufitów ≈ 3,4 × powierzchnia podłogi (wysokość ok. 2,6 m)
+const examples = [
+  ['Pokój 20 m²', 65],
+  ['Mieszkanie 50 m²', 170],
+  ['Mieszkanie 70 m²', 240],
+  ['Dom 120 m²', 400]
+];
+const exampleRows = examples.map(([n, area]) => [n, span(m.prywatny, area), span(g.gipsowy.zMalowaniem, area)]);
 const faq = [
+  ['Ile za metr malowania w Bielsku-Białej?', `Malowanie ścian i sufitów na biało kosztuje u nas ${r(m.prywatny)} netto, razem z farbą, gruntem, zabezpieczeniem i sprzątaniem. Malowanie w 2–3 kolorach to ${r(m.prywatny.map(v => Math.round(v * m.kolory.kilka.mnoznik)))}.`],
+  ['Ile kosztuje malowanie pokoju 20 m²?', `Pokój o podłodze 20 m² ma zwykle ok. 65 m² ścian i sufitu. Malowanie na biało z materiałem to orientacyjnie ${span(m.prywatny, 65)} netto. Przy pojedynczym pokoju obowiązuje minimalna wartość zlecenia ${R.minimalneZlecenie} zł netto.`],
+  ['Ile kosztuje 1 m² szpachlowania z malowaniem?', `Gładź z malowaniem na gotowo kosztuje ${r(g.gipsowy.zMalowaniem)} netto na tynku gipsowym i ${r(g.stare.zMalowaniem)} na starych, pomalowanych ścianach — z gruntowaniem, akrylami, szlifowaniem i farbą.`],
   ['Ile kosztuje malowanie mieszkania w Bielsku-Białej?', `Malowanie ścian i sufitów na biało, razem z materiałami, to orientacyjnie ${r(m.prywatny)} netto. Mieszkanie 50 m² to zwykle ok. 170 m² ścian i sufitów. Dokładną cenę podajemy po bezpłatnych oględzinach.`],
   ['Ile kosztują gładzie z malowaniem na gotowo?', `Na tynku gipsowym to orientacyjnie ${r(g.gipsowy.zMalowaniem)} netto, ze wszystkimi materiałami: zabezpieczeniem, gruntowaniem, akrylami, gładzią, szlifowaniem i malowaniem.`],
   ['Ile kosztuje sufit podwieszany z płyt G-K?', `Sufit jednopoziomowy to orientacyjnie ${r(R.sufityGK.poziomy.jeden.stawka)} netto z materiałem (konstrukcja, płyty, montaż). Wnęka pod LED kosztuje ${R.sufityGK.wnekaLED.stawka.join('–')} zł/mb, wnęka karniszowa ${R.sufityGK.wnekaKarnisz.stawka.join('–')} zł/mb. Gładź i malowanie liczone są osobno.`],
@@ -42,8 +56,14 @@ const faq = [
   ['Czy wycena jest płatna?', 'Nie. Oględziny i wycena w Bielsku-Białej i okolicach są bezpłatne. Możesz też przesłać zdjęcia przez formularz.']
 ];
 const schema = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': `${origin}/cennik/`, name: 'Cennik malowania i gładzi w Bielsku-Białej', inLanguage: 'pl-PL',
+      dateModified: UPDATED, isPartOf: { '@id': `${origin}/#witryna` }, about: { '@id': `${origin}/#firma` } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Strona główna', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Cennik', item: `${origin}/cennik/` }] },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+  ]
 };
 const ratesJson = JSON.stringify(R).replaceAll('<', '\\u003c');
 
@@ -55,11 +75,11 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#e3f0ef">
   <meta name="color-scheme" content="light dark">
   <script src="../appearance.js?v=12"></script>
-  <title>Cennik malowania i gładzi Bielsko-Biała — kalkulator wyceny | Malowanie Bielsko</title>
-  <meta name="description" content="Ile kosztuje malowanie i gładź w Bielsku-Białej? Sprawdź cennik i policz orientacyjną cenę w kalkulatorze. Domy, mieszkania, biura, hale. Bezpłatna wycena.">
+  <title>Cennik malowania i gładzi — cena za m² | Bielsko-Biała | Malowanie Bielsko</title>
+  <meta name="description" content="Malowanie ścian od ${m.prywatny[0]} zł/m², gładź z malowaniem od ${g.gipsowy.zMalowaniem[0]} zł/m² — ceny z materiałem, przykłady dla pokoju i mieszkania oraz kalkulator. Bielsko-Biała i okolice.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${origin}/cennik/">
-  <meta property="og:title" content="Cennik malowania i gładzi Bielsko-Biała — kalkulator wyceny">
+  <meta property="og:title" content="Cennik malowania i gładzi — cena za m² | Bielsko-Biała">
   <meta property="og:description" content="Policz orientacyjną cenę malowania i gładzi w kilka kliknięć i wyślij zdjęcia do dokładnej wyceny.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${origin}/cennik/">
@@ -70,7 +90,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../blog-contact.css?v=3">
   <link rel="stylesheet" href="../appearance.css?v=12">
   <link rel="stylesheet" href="../layout-refinements.css?v=24">
-  <link rel="stylesheet" href="../wycena.css?v=14">
+  <link rel="stylesheet" href="../wycena.css?v=15">
   <link rel="stylesheet" href="../typography.css?v=5">
   <script src="../app.js?v=12" defer></script>
   <script src="../wycena.js?v=13" defer></script>
@@ -83,8 +103,9 @@ ${header}
     <nav class="article-breadcrumb" aria-label="Ścieżka strony"><a href="../index.html">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">Cennik</span></nav>
     <section class="pricing-intro" aria-labelledby="pricingTitle">
       <p class="eyebrow">Cennik · Bielsko-Biała i okolice</p>
-      <h1 id="pricingTitle">Policz koszt malowania i gładzi.</h1>
-      <p>Odpowiedz na kilka pytań i od razu zobacz orientacyjną cenę. Potem zostaw kontakt i dołącz zdjęcia — przygotujemy dokładną wycenę za darmo.</p>
+      <h1 id="pricingTitle">Cennik malowania i gładzi — cena za m²</h1>
+      <p class="pricing-answer"><strong>Malowanie ścian i sufitów kosztuje u nas ${r(m.prywatny)}, a gładź z malowaniem na gotowo ${r(g.gipsowy.zMalowaniem)}</strong> — netto, zawsze z materiałem. Odpowiedz na kilka pytań w kalkulatorze i od razu zobacz orientacyjną cenę dla swojego mieszkania.</p>
+      <p class="svc-updated">Stawki aktualne: <time datetime="${UPDATED}">${UPDATED_LABEL}</time></p>
     </section>
     <section class="calc-section" aria-label="Kalkulator wyceny">
       <div class="calc-shell" id="kalkulator">
@@ -102,6 +123,17 @@ ${rows.map(([n, p]) => `          <tr><th scope="row">${esc(n)}</th><td>${esc(p)
         </tbody>
       </table>
       <p class="wz-note">${esc(R.vatInfo)}</p>
+    </section>
+    <section class="price-table-wrap" aria-labelledby="examplesTitle">
+      <h2 id="examplesTitle">Ile kosztuje malowanie mieszkania? Przykłady</h2>
+      <p>Do wyceny liczy się powierzchnia ścian i sufitów, nie podłogi — zwykle jest jej ok. 3,4 razy więcej niż metrażu mieszkania (pokój 20 m² to ok. 65 m², mieszkanie 50 m² — ok. 170 m²). Kwoty netto z materiałem, w stanie pustym; przy meblach doliczamy ok. 15% za okrywanie i przestawianie.</p>
+      <table class="price-table price-table--examples">
+        <thead><tr><th scope="col">Metraż</th><th scope="col">Malowanie</th><th scope="col">Gładź + malowanie</th></tr></thead>
+        <tbody>
+${exampleRows.map(([n, a, b]) => `          <tr><th scope="row">${esc(n)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+      <p class="wz-note">Przykłady dla tynku gipsowego. Na tynku cementowo-wapiennym i starych farbach gładź kosztuje ${r(g.stare.zMalowaniem)}. Przy małych zleceniach obowiązuje minimum ${R.minimalneZlecenie} zł netto.</p>
     </section>
     <section class="price-faq" aria-labelledby="priceFaqTitle">
       <h2 id="priceFaqTitle">Najczęstsze pytania o ceny</h2>

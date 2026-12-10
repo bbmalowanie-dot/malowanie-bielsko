@@ -175,3 +175,4 @@
 [data-theme="dark"] .loc-cards a:hover { background: #1b414e; }
 [data-theme="dark"] .loc-cards strong::after, [data-theme="dark"] .loc-cards small { color: #a7dce0; }
 [data-theme="dark"] .loc-hub + .loc-hub { border-color: #2e5866; }
+.svc-updated { margin: 14px 0 0; font-size: 14px; color: var(--muted, #5b6b6d); }

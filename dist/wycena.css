@@ -161,4 +161,11 @@
 .pricing-page main details summary::after { content: "+"; position: absolute; right: 6px; top: 15px; font-size: 26px; font-weight: 300; color: var(--teal); transition: transform .2s; }
 :root[data-theme="dark"] .pricing-page main details summary::after { color: var(--dark-accent, #a7dce0); }
 .pricing-page main details[open] summary::after { transform: rotate(45deg); }
-.pricing-page main details p { margin: 0 0 22px; font-size: 16.5px; line-height: 1.7; opacity: .88; }
+.pricing-page main details p { margin: 0 0 22px; font-size: 16.5px; line-height: 1.7; opacity: .88; }.pricing-intro .svc-updated { margin: 12px 0 0; font-size: 14px; opacity: .75; }
+.price-table--examples td { text-align: right; }
+@media (max-width: 600px) {
+  .price-table--examples { font-size: 14.5px; }
+  .price-table--examples th, .price-table--examples td { padding: 11px 5px; }
+  .price-table--examples td, .price-table--examples th:last-child { white-space: normal; }
+  .price-table--examples thead th { font-size: 11.5px; letter-spacing: .02em; }
+}

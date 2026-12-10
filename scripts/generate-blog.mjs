@@ -73,7 +73,7 @@ function shell({title,description,path,prefix,body,schema}) {
 <html lang="pl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e3f0ef"><meta name="color-scheme" content="light dark"><script src="${prefix}appearance.js?v=9"></script>
 <title>${esc(title)} — Malowanie Bielsko</title>
-<meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${origin}${path}">
+<meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${origin}${path}"><link rel="alternate" type="application/rss+xml" title="Blog Malowanie Bielsko" href="${origin}/feed.xml">
 <meta property="og:title" content="${esc(title)} — Malowanie Bielsko"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${path==='/blog/'?'website':'article'}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/logo-transparent.png">
 <link rel="icon" type="image/png" href="${prefix}assets/logo-192.png"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}blog-contact.css?v=3"><link rel="stylesheet" href="${prefix}appearance.css?v=9"><link rel="stylesheet" href="${prefix}layout-refinements.css?v=24"><link rel="stylesheet" href="${prefix}typography.css?v=5"><script src="${prefix}app.js?v=9" defer></script>
 ${jsonLd(schema)}
@@ -116,7 +116,52 @@ for(const post of posts) {
 
 const locations=JSON.parse(await readFile(resolve(root,'content/locations.json'),'utf8')).pages;
 const urls=['/','/cennik/','/blog/','/obszar-dzialania/',...locations.map(l=>'/obszar-dzialania/'+l.slug+'/'),'/polityka-prywatnosci/',...services.map(s=>'/uslugi/'+s.slug+'/'),...posts.map(p=>'/blog/'+p.slug+'/')];
-const modificationDates=new Map(posts.map(post=>['/blog/'+post.slug+'/',post.modified??post.date]));
+const SITE_UPDATED='2026-12-10';
+const newest=posts.map(p=>p.modified??p.date).sort().at(-1);
+const modificationDates=new Map([['/',SITE_UPDATED],['/cennik/',SITE_UPDATED],['/blog/',newest],...services.map(s=>['/uslugi/'+s.slug+'/',SITE_UPDATED]),['/obszar-dzialania/',SITE_UPDATED],...locations.map(l=>['/obszar-dzialania/'+l.slug+'/',SITE_UPDATED]),...posts.map(post=>['/blog/'+post.slug+'/',post.modified??post.date])]);
 await writeFile(resolve(root,'dist/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${origin}${url}</loc>${modificationDates.has(url)?`<lastmod>${modificationDates.get(url)}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`,'utf8');
 await writeFile(resolve(root,'dist/robots.txt'),`User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${origin}/sitemap.xml\n`,'utf8');
+// RSS bloga
+const xml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const byDate=[...posts].sort((a,b)=>(b.date).localeCompare(a.date));
+await writeFile(resolve(root,'dist/feed.xml'),`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Blog Malowanie Bielsko</title>
+<link>${origin}/blog/</link>
+<atom:link href="${origin}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Poradniki o malowaniu, gładziach i zabudowach G-K od ekipy z Bielska-Białej.</description>
+<language>pl-PL</language>
+${byDate.map(p=>`<item><title>${xml(p.title)}</title><link>${origin}/blog/${p.slug}/</link><guid>${origin}/blog/${p.slug}/</guid><pubDate>${new Date(p.date+'T08:00:00Z').toUTCString()}</pubDate><description>${xml(p.description)}</description></item>`).join('\n')}
+</channel>
+</rss>
+`,'utf8');
+// llms.txt — skrót strony dla asystentów AI
+const R=JSON.parse(await readFile(resolve(root,'content/stawki.json'),'utf8'));
+const zl=([a,b])=>`${a}–${b} zł/m²`;
+await writeFile(resolve(root,'dist/llms.txt'),`# Malowanie Bielsko
+
+> Ekipa malarska z Bielska-Białej: malowanie mieszkań, domów, biur i hal, gładzie i szpachlowanie Q1–Q4, sufity podwieszane i zabudowy G-K, ściany dekoracyjne, renowacja drewna. Działamy w Bielsku-Białej, powiecie bielskim i okolicznych gminach (m.in. Czechowice-Dziedzice, Jaworze, Kozy, Szczyrk, Żywiec, Pszczyna, Cieszyn).
+
+Kontakt: tel. +48 726 747 602, kontakt@malowaniebielsko.pl. Wycena i oględziny bezpłatne. Ceny netto zawsze z materiałem.
+
+## Ceny (netto, z materiałem, stan na ${SITE_UPDATED})
+
+- Malowanie ścian i sufitów na biało (mieszkania, domy): ${zl(R.malowanie.prywatny)}
+- Malowanie biur: ${zl(R.malowanie.biuro)}; hale od ${R.malowanie.halaMinimalnyMetraz} m²: ${zl(R.malowanie.hala)}
+- Gładź z malowaniem na tynku gipsowym: ${zl(R.gladzie.podloza.gipsowy.zMalowaniem)}; sama gładź: ${zl(R.gladzie.podloza.gipsowy.sama)}
+- Sufit podwieszany G-K jednopoziomowy: ${zl(R.sufityGK.poziomy.jeden.stawka)}
+- Ścianki działowe G-K: ${zl(R.zabudowyGK.stawka)}
+- Minimalna wartość zlecenia: ${R.minimalneZlecenie} zł netto
+
+## Strony
+
+- [Cennik i kalkulator wyceny](${origin}/cennik/): ceny za m², przykłady dla pokoju i mieszkania
+${services.map(s=>`- [${s.title}](${origin}/uslugi/${s.slug}/)`).join('\n')}
+- [Obszar działania](${origin}/obszar-dzialania/): Bielsko-Biała i okoliczne gminy
+
+## Poradniki
+
+${posts.map(p=>`- [${p.title}](${origin}/blog/${p.slug}/): ${p.description}`).join('\n')}
+`,'utf8');
 console.log(`Wygenerowano blog, ${posts.length} artykułów w ${groups.length} tematach i mapę ${urls.length} adresów.`);

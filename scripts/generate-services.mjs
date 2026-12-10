@@ -48,6 +48,8 @@ const fill = text => text.replace(/\{\{([\w.]+)\}\}/g, (_, path) => {
   if (value === undefined) throw new Error(`Brak stawki: ${path}`);
   return typeof value === 'number' ? value.toLocaleString('pl-PL') : value;
 });
+const UPDATED = '2026-12-10';
+const UPDATED_LABEL = 'grudzień 2026';
 const strip = text => text.replace(/\s+/g, ' ').trim();
 const ctaButtons = label => `<div class="svc-ctas">
         <a class="svc-cta svc-cta-primary" href="tel:+48726747602">${phoneIcon}Zadzwoń: 726 747 602</a>
@@ -57,7 +59,7 @@ const ctaButtons = label => `<div class="svc-ctas">
 
 for (const service of services) {
   const title = escape(service.title);
-  const seoTitle = `${title} Bielsko-Biała i okolice — Malowanie Bielsko`;
+  const seoTitle = service.seoTitle ? escape(fill(service.seoTitle)) : `${title} Bielsko-Biała i okolice — Malowanie Bielsko`;
   const description = escape(fill(service.metaDescription || `${service.intro} Bielsko-Biała i okolice.`));
   const priceFrom = escape(fill(service.price.from));
   const priceNote = escape(fill(service.price.note));
@@ -73,7 +75,9 @@ for (const service of services) {
       { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Usługi', item: 'https://malowaniebielsko.pl/#uslugi' },
-        { '@type': 'ListItem', position: 2, name: service.label, item: `https://malowaniebielsko.pl/uslugi/${service.slug}/` }] }
+        { '@type': 'ListItem', position: 2, name: service.label, item: `https://malowaniebielsko.pl/uslugi/${service.slug}/` }] },
+      { '@type': 'WebPage', '@id': `https://malowaniebielsko.pl/uslugi/${service.slug}/`, name: service.seoTitle ? fill(service.seoTitle) : service.title,
+        inLanguage: 'pl-PL', dateModified: UPDATED, isPartOf: { '@id': 'https://malowaniebielsko.pl/#witryna' }, about: { '@id': 'https://malowaniebielsko.pl/#firma' } }
     ]
   }).replace(/</g, '\\u003c');
   const html = `<!doctype html>
@@ -94,7 +98,7 @@ for (const service of services) {
   <title>${seoTitle}</title>
   <link rel="icon" type="image/png" href="../../assets/logo-192.png">
   <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="../../service-pages.css?v=5">
+  <link rel="stylesheet" href="../../service-pages.css?v=6">
   <link rel="stylesheet" href="../../brand-theme.css">
   <link rel="stylesheet" href="../../blog-contact.css?v=3">
   <link rel="stylesheet" href="../../appearance.css?v=9">
@@ -111,11 +115,12 @@ ${header}
     <nav class="service-breadcrumb" aria-label="Ścieżka strony"><a href="../../index.html#start">Wszystkie usługi</a><span aria-hidden="true">/</span><span aria-current="page">${escape(service.label)}</span></nav>
     <section class="service-intro" aria-labelledby="serviceTitle">
       <p class="eyebrow">Bielsko-Biała i okolice</p>
-      <h1 id="serviceTitle">${title}</h1>
+      <h1 id="serviceTitle">${title} w&nbsp;Bielsku-Białej</h1>
       <p class="service-lead">${escape(service.intro)}</p>
       <ul class="service-highlights" aria-label="Najważniejsze informacje">${service.tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
       <p class="svc-price"><span>Cena</span><strong>${priceFrom}</strong><small>${priceNote}</small></p>
       <p class="svc-intro-links"><a href="#realizacjeUslugi">Zobacz realizacje</a><a href="../../cennik/#kalkulator">Policz cenę w kalkulatorze</a></p>
+      <p class="svc-updated">Ceny i opis aktualne: <time datetime="${UPDATED}">${UPDATED_LABEL}</time></p>
     </section>
     <div class="service-detail-layout">
       <div class="service-content">
