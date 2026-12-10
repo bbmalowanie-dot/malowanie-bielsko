@@ -1457,5 +1457,302 @@
         "answer": "Możesz, ale nie musisz — nasze ceny są z materiałem. Jeśli masz wybraną konkretną farbę lub kolor z wzornika, po prostu go uwzględnimy."
       }
     ]
+  },
+  {
+    "slug": "jak-malowac-sufit-bez-smug",
+    "title": "Jak malować sufit bez smug? Kolejność, narzędzia i najczęstsze błędy",
+    "category": "Malowanie wnętrz",
+    "topic": "malowanie",
+    "description": "Jak malować sufit, żeby nie było smug? Kolejność prac, wałek i farba, kierunek malowania względem okna oraz błędy, przez które sufit wychodzi w pasy.",
+    "lead": "Sufit maluje się jako pierwszy, przed ścianami: najpierw pędzlem obrzeża, potem wałkiem całą powierzchnię, pasami „mokre na mokre”, bez przerwy aż do końca. Ostatnią warstwę kładzie się w kierunku padania światła z okna. Smugi prawie zawsze wynikają z przesychającej krawędzi, za małej ilości farby na wałku albo nierówno chłonnego, niezagruntowanego podłoża. Poniżej opisujemy, jak tego uniknąć.",
+    "date": "2026-12-10",
+    "service": "malowanie",
+    "serviceLabel": "Sprawdź ofertę malowania ścian i sufitów",
+    "related": [
+      "malowanie-natryskowe-czy-walkiem",
+      "gruntowanie-scian-przed-malowaniem-i-gladzia",
+      "pekajacy-sufit-co-zrobic-przed-malowaniem"
+    ],
+    "sections": [
+      {
+        "id": "kolejnosc",
+        "heading": "W jakiej kolejności malować sufit i ściany?",
+        "paragraphs": [
+          "Zawsze zaczynamy od sufitu. Farba z wałka pracującego nad głową kapie i pryska, więc ściany malowane wcześniej trzeba by poprawiać. Po suficie malujemy ściany, a na końcu drobne elementy: szpalety, wnęki i miejsca przy listwach.",
+          "Kolejność prac na samym suficie wygląda tak:"
+        ],
+        "items": [
+          "zabezpieczenie podłogi, okien i ram folią oraz taśmą, zdjęcie lub osłonięcie lamp;",
+          "naprawa pęknięć i ubytków, przeszlifowanie łat po szpachlowaniu;",
+          "gruntowanie — szczególnie miejsc szpachlowanych i nowych gładzi;",
+          "pierwsza warstwa: obrzeża pędzlem lub małym wałkiem, potem cała powierzchnia dużym wałkiem;",
+          "przerwa na wyschnięcie zgodnie z kartą farby;",
+          "druga warstwa, prowadzona zgodnie z kierunkiem padania światła."
+        ]
+      },
+      {
+        "id": "narzedzia",
+        "heading": "Czym najlepiej malować sufit?",
+        "paragraphs": [
+          "Do sufitów najlepiej sprawdza się wałek o szerokości 25 cm z włosiem średniej długości, na teleskopowym kiju. Kij pozwala malować z podłogi, równym naciskiem i długimi pasami — z drabiny trudno utrzymać tempo, a przez to mokrą krawędź. Do narożników i styku ze ścianą wystarczy pędzel lub wałek 10 cm. Zamiast podajnika lepiej użyć kratki malarskiej w wiadrze: łatwiej równomiernie odsączyć nadmiar farby.",
+          "Farba powinna być matowa lub głęboko matowa. Połysk podkreśla każdą nierówność, a mat ją maskuje — na suficie, oświetlonym bocznym światłem z okna, ma to ogromne znaczenie. Dobre farby sufitowe mają też dłuższy czas otwarty, czyli dłużej pozostają mokre, co ułatwia łączenie pasów bez śladów.",
+          "Przy dużych powierzchniach, np. w nowym domu albo na poddaszu, sufity malujemy natryskowo. Agregat nakłada równą warstwę bez śladów wałka i w ułamku czasu — szczegóły opisujemy w poradniku [malowanie natryskowe czy wałkiem](/blog/malowanie-natryskowe-czy-walkiem/)."
+        ]
+      },
+      {
+        "id": "kierunek",
+        "heading": "Malowanie sufitu: prostopadle czy równolegle do okna?",
+        "paragraphs": [
+          "Ostatnią warstwę prowadzi się zgodnie z kierunkiem padania światła, czyli pasami prostopadłymi do ściany z oknem — od okna w głąb pokoju. Światło „ślizga się” wtedy wzdłuż pasów, a nie w poprzek, więc ewentualne różnice grubości powłoki są niewidoczne. Pierwszą warstwę można kłaść w poprzek, prostopadle do ostatniej, żeby dobrze rozprowadzić farbę.",
+          "Jeśli pomieszczenie ma okna na dwóch ścianach, kierunek wybiera się według okna, z którego wpada najwięcej światła, albo według miejsca, z którego najczęściej patrzy się na sufit."
+        ]
+      },
+      {
+        "id": "smugi",
+        "heading": "Skąd się biorą smugi na suficie i jak ich uniknąć?",
+        "paragraphs": [
+          "Smugi to najczęstszy problem przy samodzielnym malowaniu sufitu. Prawie zawsze da się wskazać ich przyczynę:"
+        ],
+        "table": {
+          "head": [
+            "Problem",
+            "Przyczyna",
+            "Jak uniknąć"
+          ],
+          "rows": [
+            [
+              "Pasy wzdłuż ruchu wałka",
+              "Krawędź poprzedniego pasa zdążyła przeschnąć",
+              "Malować szybko, pasami o szerokości 2–3 wałków, zawsze „mokre na mokre”, bez przerw w połowie sufitu"
+            ],
+            [
+              "Jaśniejsze i ciemniejsze plamy",
+              "Za mało farby na wałku, „wcieranie na sucho”",
+              "Często dobierać farbę i nie dociskać wałka na siłę"
+            ],
+            [
+              "Matowe i błyszczące łaty",
+              "Różna chłonność podłoża: łaty szpachli, niezagruntowane miejsca",
+              "Zagruntować całą powierzchnię, a miejsca szpachlowane najpierw podmalować"
+            ],
+            [
+              "Ślady przy ścianach",
+              "Obrzeża pomalowane pędzlem dużo wcześniej niż reszta",
+              "Malować obrzeża odcinkami, tuż przed wałkowaniem danego fragmentu"
+            ],
+            [
+              "Prześwitujące zacieki",
+              "Plamy po zalaniu lub dymie przebijają przez zwykłą farbę",
+              "Najpierw farba izolująca plamy, dopiero potem warstwa nawierzchniowa"
+            ]
+          ]
+        },
+        "after": [
+          "Na czas malowania zamknij okna i wyłącz mocne ogrzewanie pod sufitem lub nawiew — przeciąg i ciepło przyspieszają schnięcie krawędzi. Nie poprawiaj też fragmentów, które już zaczęły schnąć: łata zrobiona na półsuchej farbie będzie widoczna. Lepiej pomalować całą powierzchnię jeszcze raz po wyschnięciu."
+        ]
+      },
+      {
+        "id": "podloze",
+        "heading": "Czy można malować sufit na starą farbę?",
+        "paragraphs": [
+          "Można, jeśli stara powłoka jest nośna: nie łuszczy się, nie pyli i dobrze trzyma się podłoża. Wtedy wystarczy odkurzyć sufit, naprawić drobne rysy i pomalować go dwiema warstwami. Sprawdź to prosto: przyklej mocno taśmę malarską i zerwij ją jednym ruchem. Jeśli zostanie na niej farba, starą powłokę trzeba usunąć.",
+          "Pęknięcia, które wracają po każdym malowaniu, wymagają naprawy z taśmą zbrojącą albo gładzi na całości — opisujemy to w poradniku [pękający sufit — co zrobić przed malowaniem](/blog/pekajacy-sufit-co-zrobic-przed-malowaniem/). Zacieki i ciemne plamy po zalaniu pokrywa się farbą izolującą dopiero wtedy, gdy przyczyna jest usunięta, a sufit całkowicie suchy."
+        ]
+      },
+      {
+        "id": "ekipa",
+        "heading": "Kiedy lepiej zlecić malowanie sufitu?",
+        "paragraphs": [
+          "Mały, równy sufit w jednym pokoju większość osób pomaluje samodzielnie. Warto zlecić tę pracę, gdy sufit jest wysoki lub ze skosami, ma dużą powierzchnię oświetloną bocznym światłem z przeszkleń, wymaga gładzi albo napraw, albo gdy mieszkanie jest zamieszkane i trzeba szybko wrócić do normalnego życia.",
+          "U nas malowanie ścian i sufitów kosztuje od 25 do 32 zł netto za m², razem z farbą, gruntem, zabezpieczeniem i sprzątaniem. Duże sufity malujemy natryskowo, a w zamieszkanych wnętrzach — wałkiem, pokój po pokoju. Orientacyjną kwotę policzysz w [kalkulatorze wyceny](/cennik/#kalkulator), a zakres prac opisujemy na stronie [malowania ścian i sufitów](/uslugi/malowanie/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czym najlepiej malować sufit?",
+        "answer": "Wałkiem 25 cm z włosiem średniej długości na teleskopowym kiju, a narożniki pędzlem lub małym wałkiem. Przy dużych powierzchniach najrówniejszy efekt daje malowanie natryskowe agregatem."
+      },
+      {
+        "question": "W jakiej kolejności malować sufit i ściany?",
+        "answer": "Najpierw sufit, potem ściany, na końcu drobne elementy. Farba z sufitu kapie i pryska, więc malowanie go po ścianach oznacza poprawki."
+      },
+      {
+        "question": "Ile warstw farby położyć na sufit?",
+        "answer": "Zwykle dwie. Na nowej gładzi lub przy zmianie koloru na biały czasem potrzebna jest trzecia. Pierwsza warstwa nie zastępuje gruntu — chłonne podłoże trzeba najpierw zagruntować."
+      },
+      {
+        "question": "Dlaczego po malowaniu na suficie widać pasy?",
+        "answer": "Najczęściej przez przesychającą krawędź poprzedniego pasa, zbyt mało farby na wałku lub nierówną chłonność podłoża. Pomaga szybka praca „mokre na mokre”, gruntowanie i ostatnia warstwa zgodnie z kierunkiem światła z okna."
+      },
+      {
+        "question": "Ile kosztuje malowanie sufitu przez ekipę?",
+        "answer": "U nas od 25 do 32 zł netto za m² sufitu i ścian, z materiałem i sprzątaniem. Sufit w pokoju 20 m² to 20 m² do malowania; przy pojedynczym pokoju obowiązuje minimalna wartość zlecenia 1500 zł netto, dlatego warto połączyć kilka pomieszczeń."
+      }
+    ]
+  },
+  {
+    "slug": "ile-kosztuje-malowanie-pokoju",
+    "title": "Ile kosztuje malowanie pokoju? Cena i ile farby potrzeba na m²",
+    "category": "Malowanie wnętrz",
+    "topic": "malowanie",
+    "description": "Ile kosztuje malowanie pokoju 12, 16, 20 i 25 m² i ile farby kupić? Jak malarz liczy metry, przykładowe ceny z materiałem i rzeczywiste zużycie farby.",
+    "lead": "Malowanie pokoju o podłodze 20 m² kosztuje u nas orientacyjnie 1650–2100 zł netto na biało, razem z farbą, gruntem, zabezpieczeniem i sprzątaniem. Wynika to z ok. 65 m² ścian i sufitu, które w takim pokoju trzeba pomalować. Na dwie warstwy potrzeba ok. 16 litrów farby. Poniżej pokazujemy, jak to policzyć dla swojego pokoju.",
+    "date": "2026-12-10",
+    "service": "malowanie",
+    "serviceLabel": "Sprawdź ofertę malowania ścian i sufitów",
+    "related": [
+      "malowanie-scian-sufitow-cena-wycena",
+      "jaka-farba-ile-warstw-do-mieszkania",
+      "jak-malowac-sufit-bez-smug"
+    ],
+    "sections": [
+      {
+        "id": "metry",
+        "heading": "Jak malarz liczy metry?",
+        "paragraphs": [
+          "Malarz liczy powierzchnię ścian i sufitu, a nie podłogi. Ściany to obwód pokoju pomnożony przez wysokość, do tego dochodzi sufit równy powierzchni podłogi. Pokój 4 × 5 m o wysokości 2,6 m ma 46,8 m² ścian i 20 m² sufitu — razem ok. 67 m², choć na podłodze jest tylko 20 m².",
+          "Okien i drzwi zwykle się nie odejmuje albo odejmuje tylko duże przeszklenia: wokół otworów jest dodatkowa praca z oklejaniem, szpaletami i krawędziami. Skosy na poddaszu liczy się po rzeczywistej powierzchni. Dla całego mieszkania ścian i sufitów jest zwykle ok. 3,4 razy więcej niż podłogi. W małym pokoju ta proporcja jest wyższa — nawet 4 razy — bo ściany są duże w stosunku do podłogi."
+        ]
+      },
+      {
+        "id": "ceny",
+        "heading": "Ile kosztuje malowanie pokoju — przykłady",
+        "paragraphs": [
+          "Kwoty dotyczą malowania dwiema warstwami, z gruntowaniem i materiałem, bez napraw i gładzi, przy wysokości ok. 2,6 m. To ceny netto — dla mieszkań i domów najczęściej doliczasz 8% VAT."
+        ],
+        "table": {
+          "head": [
+            "Pokój",
+            "Ściany i sufit",
+            "Na biało, pusty",
+            "Na biało, z meblami",
+            "2–3 kolory"
+          ],
+          "rows": [
+            [
+              "12 m²",
+              "ok. 48 m²",
+              "1200–1550 zł",
+              "1400–1750 zł",
+              "1450–1850 zł"
+            ],
+            [
+              "16 m²",
+              "ok. 58 m²",
+              "1450–1850 zł",
+              "1650–2150 zł",
+              "1750–2250 zł"
+            ],
+            [
+              "20 m²",
+              "ok. 65 m²",
+              "1650–2100 zł",
+              "1850–2400 zł",
+              "2000–2550 zł"
+            ],
+            [
+              "25 m²",
+              "ok. 77 m²",
+              "1950–2450 zł",
+              "2200–2850 zł",
+              "2350–3000 zł"
+            ]
+          ]
+        },
+        "after": [
+          "Minimalna wartość zlecenia to 1500 zł netto, więc przy jednym małym pokoju zapłacisz co najmniej tyle. Dlatego najbardziej opłaca się malować kilka pomieszczeń naraz — przykłady dla całych mieszkań znajdziesz w poradniku [ile kosztuje malowanie mieszkania](/blog/malowanie-scian-sufitow-cena-wycena/), a kwotę dla swojego wnętrza policzysz w [kalkulatorze wyceny](/cennik/#kalkulator)."
+        ]
+      },
+      {
+        "id": "farba",
+        "heading": "Ile farby na m²?",
+        "paragraphs": [
+          "Producenci podają wydajność farb do ścian zwykle na 10–14 m² z litra przy jednej warstwie. To wartość dla idealnie gładkiego, zagruntowanego podłoża i cienkiej warstwy. W praktyce, na naszych realizacjach, liczymy ok. 8 m² z litra na warstwę, czyli ok. 0,25 litra farby na każdy m² ściany przy dwóch warstwach. Do tego ok. 0,1 litra gruntu na m².",
+          "Więcej farby zużyjesz na nowej, chłonnej gładzi, na szorstkim tynku, przy zmianie ciemnego koloru na jasny i przy malowaniu wałkiem z długim włosiem. Mniej — na gładkiej, wcześniej pomalowanej ścianie w tym samym kolorze."
+        ],
+        "table": {
+          "head": [
+            "Pokój",
+            "Ściany i sufit",
+            "Farba (2 warstwy)",
+            "Grunt"
+          ],
+          "rows": [
+            [
+              "12 m²",
+              "ok. 48 m²",
+              "ok. 12 l",
+              "ok. 5 l"
+            ],
+            [
+              "16 m²",
+              "ok. 58 m²",
+              "ok. 15 l",
+              "ok. 6 l"
+            ],
+            [
+              "20 m²",
+              "ok. 65 m²",
+              "ok. 16 l",
+              "ok. 7 l"
+            ],
+            [
+              "25 m²",
+              "ok. 77 m²",
+              "ok. 19 l",
+              "ok. 8 l"
+            ]
+          ]
+        },
+        "after": [
+          "Wzór, który możesz zastosować do każdego pomieszczenia: litry farby = powierzchnia ścian i sufitu × liczba warstw ÷ wydajność z litra. Kupując farbę samodzielnie, weź ok. 10% zapasu z jednej partii produkcyjnej — dokupiona później farba w kolorze może minimalnie różnić się odcieniem."
+        ]
+      },
+      {
+        "id": "cena-od-czego",
+        "heading": "Co podnosi cenę malowania pokoju?",
+        "paragraphs": [
+          "Ostateczna kwota zależy przede wszystkim od stanu ścian. Najczęstsze czynniki, które podnoszą cenę:"
+        ],
+        "items": [
+          "meble w pokoju — okrywanie i przestawianie to u nas ok. 15% więcej;",
+          "kolory — jeden kolor akcentowy to ok. 12% więcej, 2–3 kolory ok. 22% więcej;",
+          "zmiana ciemnego koloru na jasny, która może wymagać trzeciej warstwy;",
+          "pęknięcia, ubytki i odspojona farba do naprawy przed malowaniem;",
+          "wysokie ściany, skosy i dużo krawędzi do oklejania;",
+          "gładź na krzywych ścianach — wtedy cena rośnie do 90–115 zł/m² z malowaniem na gotowo."
+        ]
+      },
+      {
+        "id": "czas",
+        "heading": "Ile trwa malowanie pokoju?",
+        "paragraphs": [
+          "Pusty pokój o równych ścianach malujemy zwykle w ciągu jednego dnia: zabezpieczenie, gruntowanie, dwie warstwy z przerwą na wyschnięcie i sprzątanie. Gdy trzeba przestawiać meble lub naprawiać ściany, dochodzi drugi dzień. Więcej o czasie prac przy całych mieszkaniach przeczytasz w poradniku [ile trwa malowanie i gładzie](/blog/ile-trwa-malowanie-i-gladzie/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Ile kosztuje malowanie pokoju 20 m²?",
+        "answer": "Pokój o podłodze 20 m² ma ok. 65 m² ścian i sufitu. Malowanie na biało z materiałem kosztuje u nas wtedy ok. 1650–2100 zł netto w pustym pokoju i ok. 1850–2400 zł, gdy trzeba okrywać meble."
+      },
+      {
+        "question": "Ile farby na 20-metrowy pokój?",
+        "answer": "Na dwie warstwy ścian i sufitu potrzeba ok. 16 litrów farby i ok. 7 litrów gruntu. Producenci podają wyższą wydajność, ale na nierównych lub chłonnych ścianach zużycie jest zwykle większe."
+      },
+      {
+        "question": "Ile metrów pomaluję z 10 litrów farby?",
+        "answer": "Według etykiet zwykle 100–140 m² jedną warstwą. W praktyce, przy dwóch warstwach na typowej ścianie, 10 litrów wystarcza na ok. 40 m² ścian i sufitu."
+      },
+      {
+        "question": "Jak malarz liczy metry do malowania?",
+        "answer": "Liczy powierzchnię ścian (obwód × wysokość) i sufitu, a nie podłogi. Dla całego mieszkania to zwykle ok. 3,4 m² ścian i sufitu na każdy m² podłogi, w małym pokoju nawet 4 m²."
+      },
+      {
+        "question": "Ile kosztuje dwukrotne malowanie na biało?",
+        "answer": "U nas dwie warstwy na biało z gruntowaniem i materiałem to 25–32 zł netto za m² ścian i sufitów. To cena za całość pracy, nie za jedną warstwę."
+      }
+    ]
   }
 ]
